@@ -1,0 +1,378 @@
+{
+ "254": {
+  "additions": 2054,
+  "changedFiles": 6,
+  "deletions": 0,
+  "mergedAt": "2026-04-14T12:50:31Z",
+  "state": "MERGED",
+  "title": "new causal circuit in probabilistic models"
+ },
+ "560": {
+  "additions": 3376,
+  "changedFiles": 34,
+  "deletions": 154,
+  "mergedAt": "2026-08-26T13:19:00Z",
+  "state": "MERGED",
+  "title": "Just Do() It"
+ },
+ "595": {
+  "additions": 2452,
+  "changedFiles": 18,
+  "deletions": 243,
+  "mergedAt": "2026-09-07T17:52:12Z",
+  "state": "MERGED",
+  "title": "Do() is in a Relationship"
+ },
+ "604": {
+  "additions": 2556,
+  "changedFiles": 29,
+  "deletions": 288,
+  "mergedAt": "2026-09-10T12:44:58Z",
+  "state": "MERGED",
+  "title": "Genetic test on Do()"
+ },
+ "635": {
+  "additions": 1048,
+  "changedFiles": 28,
+  "deletions": 391,
+  "mergedAt": "2026-09-17T13:30:26Z",
+  "state": "MERGED",
+  "title": "Do()'s relationship gets complicated "
+ },
+ "638": {
+  "additions": 154,
+  "changedFiles": 3,
+  "deletions": 30,
+  "mergedAt": "2026-09-18T12:06:36Z",
+  "state": "MERGED",
+  "title": "Bug fix on causal circuit"
+ },
+ "710": {
+  "additions": 151,
+  "changedFiles": 2,
+  "deletions": 29,
+  "mergedAt": "2026-10-08T08:24:21Z",
+  "state": "MERGED",
+  "title": "Count a cause range once"
+ },
+ "711": {
+  "additions": 941,
+  "changedFiles": 4,
+  "deletions": 0,
+  "mergedAt": "2026-10-09T08:59:54Z",
+  "state": "MERGED",
+  "title": "Second Genetic test on Do()"
+ },
+ "741": {
+  "additions": 65,
+  "changedFiles": 2,
+  "deletions": 1,
+  "mergedAt": "2026-10-13T14:24:24Z",
+  "state": "MERGED",
+  "title": "Read a symbolic layer back by the hashes of the domain"
+ },
+ "744": {
+  "additions": 144,
+  "changedFiles": 6,
+  "deletions": 36,
+  "mergedAt": "2026-10-14T12:07:19Z",
+  "state": "MERGED",
+  "title": "Count and truncate a point mass within its tolerance"
+ },
+ "745": {
+  "additions": 107,
+  "changedFiles": 2,
+  "deletions": 5,
+  "mergedAt": "2026-10-14T13:38:08Z",
+  "state": "MERGED",
+  "title": "Split a cause into regions in a fixed order"
+ },
+ "747": {
+  "additions": 574,
+  "changedFiles": 8,
+  "deletions": 38,
+  "mergedAt": "2026-10-15T10:34:25Z",
+  "state": "MERGED",
+  "title": "Compose mixtures and products in every circuit type"
+ },
+ "749": {
+  "additions": 632,
+  "changedFiles": 8,
+  "deletions": 24,
+  "mergedAt": "2026-10-16T11:58:49Z",
+  "state": "MERGED",
+  "title": "Report the mixtures of a circuit in circuit terms"
+ },
+ "758": {
+  "additions": 250,
+  "changedFiles": 4,
+  "deletions": 425,
+  "mergedAt": "2026-10-19T09:40:21Z",
+  "state": "MERGED",
+  "title": "Do() is in open relationship "
+ },
+ "763": {
+  "additions": 468,
+  "changedFiles": 1,
+  "deletions": 0,
+  "mergedAt": "2026-10-19T12:27:59Z",
+  "state": "MERGED",
+  "title": "Check both circuit types answer a causal query alike"
+ },
+ "767": {
+  "additions": 254,
+  "changedFiles": 5,
+  "deletions": 44,
+  "mergedAt": "2026-10-20T11:58:14Z",
+  "state": "MERGED",
+  "title": "Wrap a grounding of any circuit type as a causal circuit"
+ },
+ "775": {
+  "additions": 233,
+  "changedFiles": 1,
+  "deletions": 0,
+  "mergedAt": "2026-10-20T16:23:15Z",
+  "state": "MERGED",
+  "title": "Answer a causal query over a layered relational fit"
+ },
+ "780": {
+  "additions": 92,
+  "changedFiles": 2,
+  "deletions": 3,
+  "mergedAt": "2026-10-21T09:00:35Z",
+  "state": "MERGED",
+  "title": "Document the circuit type a causal query runs in"
+ },
+ "844": {
+  "additions": 26,
+  "changedFiles": 10,
+  "deletions": 42,
+  "mergedAt": "2026-11-02T09:50:35Z",
+  "state": "MERGED",
+  "title": "Name the determinism tree's constructor for what it reads"
+ },
+ "845": {
+  "additions": 1875,
+  "changedFiles": 13,
+  "deletions": 66,
+  "mergedAt": "2026-11-03T14:18:53Z",
+  "state": "MERGED",
+  "title": "Identify adjustment sets from a causal graph"
+ },
+ "860": {
+  "additions": 859,
+  "changedFiles": 7,
+  "deletions": 21,
+  "mergedAt": "2026-11-04T12:40:56Z",
+  "state": "MERGED",
+  "title": "Learn causal graphs from data"
+ },
+ "870": {
+  "additions": 1068,
+  "changedFiles": 14,
+  "deletions": 252,
+  "mergedAt": "2026-11-04T16:16:43Z",
+  "state": "MERGED",
+  "title": "Causal relations in the class diagram"
+ },
+ "878": {
+  "additions": 980,
+  "changedFiles": 12,
+  "deletions": 35,
+  "mergedAt": "2026-11-05T12:05:54Z",
+  "state": "MERGED",
+  "title": "Learned adjustment sets in EQL queries"
+ },
+ "884": {
+  "additions": 618,
+  "changedFiles": 10,
+  "deletions": 44,
+  "mergedAt": "2026-11-05T15:03:45Z",
+  "state": "MERGED",
+  "title": "Partially identified causal effects"
+ },
+ "886": {
+  "additions": 359,
+  "changedFiles": 6,
+  "deletions": 14,
+  "mergedAt": "2026-11-06T12:11:04Z",
+  "state": "MERGED",
+  "title": "Check the relational circuit's assumption"
+ },
+ "895": {
+  "additions": 289,
+  "changedFiles": 7,
+  "deletions": 39,
+  "mergedAt": "2026-11-06T15:05:19Z",
+  "state": "MERGED",
+  "title": "Repair a declared adjustment set"
+ },
+ "906": {
+  "additions": 699,
+  "changedFiles": 7,
+  "deletions": 99,
+  "mergedAt": "2026-11-09T13:08:33Z",
+  "state": "MERGED",
+  "title": "Instance-to-part edges in the learned graph"
+ },
+ "918": {
+  "additions": 328,
+  "changedFiles": 7,
+  "deletions": 96,
+  "mergedAt": "2026-11-10T13:33:26Z",
+  "state": "MERGED",
+  "title": "Answer large equivalence classes and learn the causal graph with GES"
+ },
+ "1055": {
+  "additions": 4015,
+  "changedFiles": 24,
+  "deletions": 172,
+  "mergedAt": "2026-11-25T15:51:43Z",
+  "state": "MERGED",
+  "title": "Do() plays Hide-n-Seek"
+ },
+ "1108": {
+  "additions": 282,
+  "changedFiles": 6,
+  "deletions": 32,
+  "mergedAt": "2026-12-01T10:25:04Z",
+  "state": "MERGED",
+  "title": "Make FCI graphs usable when its tests disagree, and choose adjustment sets 8x faster"
+ },
+ "1125": {
+  "additions": 24,
+  "changedFiles": 5,
+  "deletions": 24,
+  "mergedAt": "2026-12-02T12:23:58Z",
+  "state": "MERGED",
+  "title": "Refuse to identify an effect on a learned graph whose directed edges form a cycle"
+ },
+ "1047": {
+  "additions": 3329,
+  "changedFiles": 28,
+  "deletions": 59,
+  "mergedAt": "2026-11-26T10:41:53Z",
+  "state": "MERGED",
+  "title": "Causal failure handling"
+ },
+ "1085": {
+  "additions": 1189,
+  "changedFiles": 14,
+  "deletions": 124,
+  "mergedAt": "2026-11-27T16:46:44Z",
+  "state": "MERGED",
+  "title": "Blame a stall at a position limit on the node that wound the joint up"
+ },
+ "1088": {
+  "additions": 1771,
+  "changedFiles": 10,
+  "deletions": 18,
+  "mergedAt": "2026-12-01T12:43:14Z",
+  "state": "MERGED",
+  "title": "Measured materials for semantic annotations"
+ },
+ "1110": {
+  "additions": 243,
+  "changedFiles": 6,
+  "deletions": 5,
+  "mergedAt": "2026-12-01T14:10:58Z",
+  "state": "MERGED",
+  "title": "Let a stalled place be diagnosed: retry with its goal's values, and keep frames when copying a pose"
+ },
+ "1114": {
+  "additions": 3036,
+  "changedFiles": 39,
+  "deletions": 56,
+  "mergedAt": "2026-12-09T21:36:57Z",
+  "state": "MERGED",
+  "title": "Diagnose why a grasp does not hold its object"
+ },
+ "1128": {
+  "additions": 5110,
+  "changedFiles": 35,
+  "deletions": 271,
+  "mergedAt": "2026-12-03T12:21:32Z",
+  "state": "MERGED",
+  "title": "Benchmark causal structure learners on graphs with known truth"
+ },
+ "1138": {
+  "additions": 684,
+  "changedFiles": 8,
+  "deletions": 6,
+  "mergedAt": "2026-12-03T14:21:16Z",
+  "state": "MERGED",
+  "title": "Benchmark FCI against Tetrad and pcalg"
+ },
+ "1156": {
+  "additions": 502,
+  "changedFiles": 12,
+  "deletions": 19,
+  "mergedAt": "2026-12-08T19:42:37Z",
+  "state": "MERGED",
+  "title": "Learn causal structure with GRaSP"
+ },
+ "1172": {
+  "additions": 357,
+  "changedFiles": 10,
+  "deletions": 21,
+  "mergedAt": "2026-12-10T10:38:52Z",
+  "state": "MERGED",
+  "title": "Learn causal structure with best order score search, ending in the backward phase"
+ },
+ "1180": {
+  "additions": 702,
+  "changedFiles": 8,
+  "deletions": 72,
+  "mergedAt": "2026-12-11T09:00:58Z",
+  "state": "MERGED",
+  "title": "Learn causal structure from continuous columns: Fisher's z, kernel tests and BIC"
+ },
+ "1189": {
+  "additions": 418,
+  "changedFiles": 9,
+  "deletions": 1,
+  "mergedAt": "2026-12-11T11:33:26Z",
+  "state": "MERGED",
+  "title": "Find the graph of the best BIC exactly, by A* or dynamic programming"
+ },
+ "1201": {
+  "additions": 738,
+  "changedFiles": 22,
+  "deletions": 26,
+  "mergedAt": "2026-12-14T15:35:36Z",
+  "state": "MERGED",
+  "title": "Learn causal structure from several regimes with phases 1 and 2 of CD-NOD"
+ },
+ "1213": {
+  "additions": 412,
+  "changedFiles": 14,
+  "deletions": 21,
+  "mergedAt": "2026-12-15T10:26:20Z",
+  "state": "MERGED",
+  "title": "Learn a directed graph from linear non-Gaussian columns with DirectLiNGAM"
+ },
+ "1232": {
+  "additions": 968,
+  "changedFiles": 19,
+  "deletions": 119,
+  "mergedAt": "2026-12-16T10:22:53Z",
+  "state": "MERGED",
+  "title": "Learn a mixed graph with hidden common causes by repetitive causal discovery"
+ },
+ "1244": {
+  "additions": 544,
+  "changedFiles": 8,
+  "deletions": 26,
+  "mergedAt": "2026-12-17T09:16:14Z",
+  "state": "MERGED",
+  "title": "Learn a mixed graph from nonlinear additive data with hidden variables by CAM-UV"
+ },
+ "1251": {
+  "additions": 648,
+  "changedFiles": 10,
+  "deletions": 51,
+  "mergedAt": null,
+  "state": "OPEN",
+  "title": "Score graphs of nonlinear data by the generalized score"
+ }
+}

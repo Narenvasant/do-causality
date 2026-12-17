@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" role="img" aria-label="A support-deterministic probabilistic circuit and how an intervention reweights it">
+  <g class="edge">
+    <path d="M200 66 L118 132"/><path d="M240 66 L322 132"/>
+    <path d="M100 166 L50 236"/><path d="M110 166 L118 236"/><path d="M120 166 L186 236"/>
+    <path d="M320 166 L270 236"/><path d="M330 166 L338 236"/><path d="M340 166 L406 236"/>
+  </g>
+  <text x="140" y="104" class="muted" font-size="13">0.4</text>
+  <text x="290" y="104" class="muted" font-size="13">0.6</text>
+  <circle class="box-accent" cx="220" cy="50" r="22"/><text x="220" y="57" text-anchor="middle" font-size="22" font-weight="700">+</text>
+  <circle class="box" cx="110" cy="150" r="20"/><text x="110" y="157" text-anchor="middle" font-size="19" font-weight="700">×</text>
+  <circle class="box" cx="330" cy="150" r="20"/><text x="330" y="157" text-anchor="middle" font-size="19" font-weight="700">×</text>
+  <g font-size="12.5">
+    <rect class="box-accent" x="4" y="236" width="92" height="40" rx="9"/><text x="50" y="261" text-anchor="middle" font-weight="700">X ≤ 0.5</text>
+    <rect class="box" x="100" y="236" width="38" height="40" rx="9"/><text x="119" y="261" text-anchor="middle">Z</text>
+    <rect class="box" x="142" y="236" width="88" height="40" rx="9"/><text x="186" y="261" text-anchor="middle">Y</text>
+    <rect class="box-accent" x="224" y="236" width="92" height="40" rx="9"/><text x="270" y="261" text-anchor="middle" font-weight="700">X &gt; 0.5</text>
+    <rect class="box" x="320" y="236" width="38" height="40" rx="9"/><text x="339" y="261" text-anchor="middle">Z</text>
+    <rect class="box" x="362" y="236" width="88" height="40" rx="9"/><text x="406" y="261" text-anchor="middle">Y</text>
+  </g>
+  <text x="227" y="306" text-anchor="middle" class="muted" font-size="12.5">Each branch of the top sum holds one region of the cause X:</text>
+  <text x="227" y="324" text-anchor="middle" class="muted" font-size="12.5">the circuit is <tspan font-weight="700" class="accent-text">support-deterministic</tspan> in X.</text>
+  <g font-size="14">
+    <text x="520" y="54" font-weight="800" font-size="17">What do(X = x) does</text>
+    <circle class="accent" cx="532" cy="92" r="12"/><text x="532" y="97" text-anchor="middle" style="fill:#ffffff" font-weight="700" font-size="12">1</text>
+    <text x="554" y="97">Find the branches whose region holds x.</text>
+    <circle class="accent" cx="532" cy="134" r="12"/><text x="532" y="139" text-anchor="middle" style="fill:#ffffff" font-weight="700" font-size="12">2</text>
+    <text x="554" y="139">Weigh each value of the adjustment set Z by</text>
+    <text x="554" y="159">P(z), not by P(z | x): that cuts Z → X.</text>
+    <circle class="accent" cx="532" cy="196" r="12"/><text x="532" y="201" text-anchor="middle" style="fill:#ffffff" font-weight="700" font-size="12">3</text>
+    <text x="554" y="201">The result is a new circuit over Y, so any</text>
+    <text x="554" y="221">question about the effect is one pass through it.</text>
+    <text x="520" y="268" class="muted" font-size="13">Exact, not sampled: the answer costs time linear in the</text>
+    <text x="520" y="287" class="muted" font-size="13">size of the circuit, and the circuit refuses to answer</text>
+    <text x="520" y="306" class="muted" font-size="13">if its branches mix values of the cause.</text>
+  </g>
+</svg>

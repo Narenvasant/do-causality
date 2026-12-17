@@ -1,0 +1,80 @@
+{
+  "phases": [
+    {
+      "key": "circuits",
+      "title": "Causal circuits",
+      "summary": "Exact do() on probabilistic circuits, from one flat table to relational scenes and layered circuits."
+    },
+    {
+      "key": "graphs",
+      "title": "Causal graphs: learn, identify, adjust",
+      "summary": "Learn the causal graph from the training data and let it pick the adjustment set of every causal query."
+    },
+    {
+      "key": "hidden",
+      "title": "Hidden confounders",
+      "summary": "Graphs that allow unrecorded common causes, and the adjustment criterion that works on them."
+    },
+    {
+      "key": "robots",
+      "title": "Robots: causal failure diagnosis",
+      "summary": "When a plan fails, name the step that caused it and the variables that decide the outcome."
+    },
+    {
+      "key": "benchmark",
+      "title": "Benchmark and the learner family",
+      "summary": "One harness with known truth, then one learner per pull request, each with its full results."
+    }
+  ],
+  "pull_requests": [
+    {"number": 254, "phase": "circuits", "text": "CausalCircuit: exact backdoor adjustment, causal strength and failure diagnosis on a probabilistic circuit."},
+    {"number": 560, "phase": "circuits", "text": "cause() and causes_effect() turn an EQL query into an interventional one."},
+    {"number": 595, "phase": "circuits", "text": "Relational circuits keep the values they used to discard, so they can be causes."},
+    {"number": 604, "phase": "circuits", "text": "The first real causal query, chlorine count → mutagenicity on 188 molecules."},
+    {"number": 635, "phase": "circuits", "text": "Stratified learning: every value of a cause under its own branch, on classes and their parts alike."},
+    {"number": 638, "phase": "circuits", "text": "The support-determinism check now rejects overlapping branches instead of returning a wrong number."},
+    {"number": 710, "phase": "circuits", "text": "One range spelled two ways no longer splits its probability."},
+    {"number": 711, "phase": "circuits", "text": "Five causal questions on molecules, with and without adjustment, side by side."},
+    {"number": 741, "phase": "circuits", "text": "Layered circuits over symbolic variables read their domains back correctly."},
+    {"number": 744, "phase": "circuits", "text": "A point mass is counted and truncated within its tolerance."},
+    {"number": 745, "phase": "circuits", "text": "A cause is split into regions in a fixed order, so answers are reproducible."},
+    {"number": 747, "phase": "circuits", "text": "Mixtures and products compose in every circuit type."},
+    {"number": 749, "phase": "circuits", "text": "A circuit reports its mixtures in circuit terms."},
+    {"number": 758, "phase": "circuits", "text": "Causal inference in any circuit type, 4–11× faster in layered circuits."},
+    {"number": 763, "phase": "circuits", "text": "Both circuit types must answer every causal query alike."},
+    {"number": 767, "phase": "circuits", "text": "A relational grounding of any circuit type becomes a causal circuit of that type."},
+    {"number": 775, "phase": "circuits", "text": "End to end: an EQL causal query over a layered relational fit."},
+    {"number": 780, "phase": "circuits", "text": "Documentation of which circuit type a causal query runs in."},
+    {"number": 844, "phase": "graphs", "text": "The determinism tree's constructor is named for what it reads."},
+    {"number": 845, "phase": "graphs", "text": "Identify adjustment sets from a causal graph: valid, partial, or refused with a reason."},
+    {"number": 860, "phase": "graphs", "text": "Learn causal graphs from data with the PC algorithm, with tiers and required or forbidden edges."},
+    {"number": 870, "phase": "graphs", "text": "Learned causal relations live in krrood's class diagram, next to the structural ones."},
+    {"number": 878, "phase": "graphs", "text": "EQL causal queries take their adjustment set from the learned graph; experiments on clutter picking and scenes."},
+    {"number": 884, "phase": "graphs", "text": "Partially identified effects are answered with a range instead of refused."},
+    {"number": 886, "phase": "graphs", "text": "Check the relational circuit's own assumption on the training data."},
+    {"number": 895, "phase": "graphs", "text": "Repair a declared adjustment set: keep what is right, add what the graph says is missing."},
+    {"number": 906, "phase": "graphs", "text": "Instance-to-part edges in the learned graph, where the relational assumption fails."},
+    {"number": 918, "phase": "graphs", "text": "GES and large equivalence classes: lower error than PC + IDA in 9 of 9 network settings."},
+    {"number": 1055, "phase": "hidden", "text": "FCI, partial ancestral graphs and the generalized adjustment criterion."},
+    {"number": 1108, "phase": "hidden", "text": "FCI graphs stay usable when its tests disagree; adjustment sets are chosen 8× faster."},
+    {"number": 1125, "phase": "hidden", "text": "A learned graph whose directed edges form a cycle is refused, not crashed on."},
+    {"number": 1047, "phase": "robots", "text": "Trace a failed plan back to the node that caused it."},
+    {"number": 1085, "phase": "robots", "text": "Blame a stall at a joint limit on the node that wound the joint up, confirmed by retrying."},
+    {"number": 1088, "phase": "robots", "text": "Measured material qualities (density, elasticity, thickness) for objects, from the literature."},
+    {"number": 1110, "phase": "robots", "text": "A stalled place can be diagnosed: retries keep their goals and poses keep their frames."},
+    {"number": 1114, "phase": "robots", "text": "Diagnose why a grasp does not hold its object, with every declared cause and its value."},
+    {"number": 1128, "phase": "benchmark", "text": "The benchmark: random graphs and bnlearn networks with known truth, graph scores, adjustment checks and interventional error."},
+    {"number": 1138, "phase": "benchmark", "text": "FCI against Tetrad and pcalg on the same networks: best adjacencies, fastest."},
+    {"number": 1156, "phase": "benchmark", "text": "GRaSP, and a refusal when a learned graph breaks the given tiers."},
+    {"number": 1172, "phase": "benchmark", "text": "BOSS, ending in the backward phase: the best graphs of the score-based searches."},
+    {"number": 1180, "phase": "benchmark", "text": "Continuous columns: Fisher's z, kernel tests (KCI, RCIT) and BIC."},
+    {"number": 1189, "phase": "benchmark", "text": "Exact search for the best BIC graph, by A* or dynamic programming."},
+    {"number": 1201, "phase": "benchmark", "text": "CD-NOD: learn from data recorded under several regimes."},
+    {"number": 1213, "phase": "benchmark", "text": "DirectLiNGAM: a fully directed graph from linear non-Gaussian data."},
+    {"number": 1232, "phase": "benchmark", "text": "RCD: mixed graphs with hidden common causes from linear non-Gaussian data."},
+    {"number": 1244, "phase": "benchmark", "text": "CAM-UV: mixed graphs with hidden variables from nonlinear additive data."}
+  ],
+  "in_review": [
+    {"number": 1251, "phase": "benchmark", "text": "The generalized score for nonlinear data, with its own greedy equivalence search."}
+  ]
+}

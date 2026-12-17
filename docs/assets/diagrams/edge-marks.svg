@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-label="Edge kinds of causal graphs: directed, undirected, bidirected and circle edges">
+  <defs>
+    <marker id="em-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowhead"/>
+    </marker>
+    <marker id="em-circle" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <circle cx="5" cy="5" r="3.6" class="node" style="stroke-width:1.6"/>
+    </marker>
+  </defs>
+  <g font-size="14">
+    <circle class="node" cx="40" cy="40" r="17"/><text x="40" y="45" text-anchor="middle" font-weight="700">A</text>
+    <circle class="node" cx="180" cy="40" r="17"/><text x="180" y="45" text-anchor="middle" font-weight="700">B</text>
+    <path class="edge" d="M58 40 H160" marker-end="url(#em-arrow)"/>
+    <text x="230" y="36" font-weight="700">directed</text><text x="230" y="55" class="muted">A causes B</text>
+    <text x="895" y="45" text-anchor="end" class="muted">DAG · CPDAG · MAG · PAG</text>
+    <circle class="node" cx="40" cy="95" r="17"/><text x="40" y="100" text-anchor="middle" font-weight="700">A</text>
+    <circle class="node" cx="180" cy="95" r="17"/><text x="180" y="100" text-anchor="middle" font-weight="700">B</text>
+    <path class="edge" d="M58 95 H162"/>
+    <text x="230" y="91" font-weight="700">undirected</text><text x="230" y="110" class="muted">one causes the other; the data cannot tell which</text>
+    <text x="895" y="100" text-anchor="end" class="muted">CPDAG</text>
+    <circle class="node" cx="40" cy="150" r="17"/><text x="40" y="155" text-anchor="middle" font-weight="700">A</text>
+    <circle class="node" cx="180" cy="150" r="17"/><text x="180" y="155" text-anchor="middle" font-weight="700">B</text>
+    <path class="edge" d="M60 150 H160" marker-start="url(#em-arrow)" marker-end="url(#em-arrow)"/>
+    <text x="230" y="146" font-weight="700">bidirected</text><text x="230" y="165" class="muted">a hidden common cause, no causal path</text>
+    <text x="895" y="155" text-anchor="end" class="muted">MAG · PAG · mixed graph</text>
+    <circle class="node" cx="40" cy="205" r="17"/><text x="40" y="210" text-anchor="middle" font-weight="700">A</text>
+    <circle class="node" cx="180" cy="205" r="17"/><text x="180" y="210" text-anchor="middle" font-weight="700">B</text>
+    <path class="edge" d="M60 205 H160" marker-start="url(#em-circle)" marker-end="url(#em-arrow)"/>
+    <text x="230" y="201" font-weight="700">circle</text><text x="230" y="220" class="muted">B does not cause A; A may cause B</text>
+    <text x="895" y="210" text-anchor="end" class="muted">PAG</text>
+  </g>
+</svg>

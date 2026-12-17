@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-label="Seeing versus doing: conditioning keeps the confounder's influence, intervening cuts it">
+  <defs>
+    <marker id="sd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowhead"/>
+    </marker>
+  </defs>
+  <text x="225" y="28" text-anchor="middle" font-weight="800" font-size="19">Seeing</text>
+  <text x="225" y="50" text-anchor="middle" class="muted" font-size="13">watch what happens when X happens to be x</text>
+  <text x="675" y="28" text-anchor="middle" font-weight="800" font-size="19">Doing</text>
+  <text x="675" y="50" text-anchor="middle" class="muted" font-size="13">set X to x yourself, whatever Z says</text>
+  <line x1="450" y1="20" x2="450" y2="320" stroke="var(--hairline)" stroke-width="1.5" style="stroke:var(--grid)"/>
+  <g>
+    <path class="edge" d="M207 108 L132 196" marker-end="url(#sd-arrow)"/>
+    <path class="edge" d="M243 108 L318 196" marker-end="url(#sd-arrow)"/>
+    <path class="edge" d="M147 222 H300" marker-end="url(#sd-arrow)"/>
+    <circle class="node" cx="225" cy="88" r="25"/><text x="225" y="94" text-anchor="middle" font-weight="700" font-size="17">Z</text>
+    <circle class="node" cx="120" cy="222" r="25"/><text x="120" y="228" text-anchor="middle" font-weight="700" font-size="17">X</text>
+    <circle class="node" cx="330" cy="222" r="25"/><text x="330" y="228" text-anchor="middle" font-weight="700" font-size="17">Y</text>
+    <text x="268" y="88" class="muted" font-size="12.5">e.g. clutter</text>
+    <text x="78" y="266" class="muted" font-size="12.5">grip force</text>
+    <text x="292" y="266" class="muted" font-size="12.5">pick succeeds</text>
+    <text x="225" y="310" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16">P(y | x)</text>
+    <text x="225" y="331" text-anchor="middle" class="muted" font-size="12">mixes the effect of X with the effect of Z</text>
+  </g>
+  <g>
+    <path class="edge-cut" d="M657 108 L582 196"/>
+    <path class="cut-mark" d="M610 142 L630 162 M630 142 L610 162"/>
+    <path class="edge" d="M693 108 L768 196" marker-end="url(#sd-arrow)"/>
+    <path class="edge" d="M597 222 H750" marker-end="url(#sd-arrow)"/>
+    <circle class="node" cx="675" cy="88" r="25"/><text x="675" y="94" text-anchor="middle" font-weight="700" font-size="17">Z</text>
+    <circle class="node" cx="570" cy="222" r="25" style="stroke-width:4"/><circle cx="570" cy="222" r="31" fill="none" class="node" style="fill:none"/>
+    <text x="570" y="228" text-anchor="middle" font-weight="700" font-size="17">x</text>
+    <circle class="node" cx="780" cy="222" r="25"/><text x="780" y="228" text-anchor="middle" font-weight="700" font-size="17">Y</text>
+    <text x="520" y="272" class="muted" font-size="12.5">set by the robot</text>
+    <text x="675" y="310" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16">P(y | do(x)) = Σ<tspan font-size="11" dy="4">z</tspan><tspan dy="-4"> P(y | x, z) P(z)</tspan></text>
+    <text x="675" y="331" text-anchor="middle" class="muted" font-size="12">the effect of X alone: adjust for Z</text>
+  </g>
+</svg>

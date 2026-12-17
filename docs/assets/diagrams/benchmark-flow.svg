@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-label="One benchmark run: true graph, data, hidden nodes, learner, learned graph, scored three ways against the truth">
+  <defs>
+    <marker id="bf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowhead"/>
+    </marker>
+  </defs>
+  <g font-size="14">
+    <rect class="box-accent" x="5" y="20" width="170" height="96" rx="12"/>
+    <text x="90" y="50" text-anchor="middle" font-weight="700" font-size="15.5">True graph</text>
+    <text x="90" y="76" text-anchor="middle" class="muted">random, 6–15 nodes,</text>
+    <text x="90" y="96" text-anchor="middle" class="muted">or a bnlearn network</text>
+    <rect class="box" x="205" y="20" width="170" height="96" rx="12"/>
+    <text x="290" y="50" text-anchor="middle" font-weight="700" font-size="15.5">Data</text>
+    <text x="290" y="76" text-anchor="middle" class="muted">5 mechanisms,</text>
+    <text x="290" y="96" text-anchor="middle" class="muted">250–20,000 rows</text>
+    <rect class="box" x="405" y="20" width="170" height="96" rx="12"/>
+    <text x="490" y="50" text-anchor="middle" font-weight="700" font-size="15.5">Hide nodes</text>
+    <text x="490" y="76" text-anchor="middle" class="muted">0–2 causes the</text>
+    <text x="490" y="96" text-anchor="middle" class="muted">learner never sees</text>
+    <rect class="box" x="605" y="20" width="170" height="96" rx="12"/>
+    <text x="690" y="50" text-anchor="middle" font-weight="700" font-size="15.5">Learner</text>
+    <text x="690" y="76" text-anchor="middle" class="muted">25 setups, the same</text>
+    <text x="690" y="96" text-anchor="middle" class="muted">datasets for all</text>
+    <rect class="box" x="805" y="20" width="190" height="96" rx="12"/>
+    <text x="900" y="50" text-anchor="middle" font-weight="700" font-size="15.5">Learned graph</text>
+    <text x="900" y="76" text-anchor="middle" class="muted">edges, directions,</text>
+    <text x="900" y="96" text-anchor="middle" class="muted">hidden-cause marks</text>
+    <rect class="box-accent" x="405" y="190" width="170" height="96" rx="12"/>
+    <text x="490" y="220" text-anchor="middle" font-weight="700" font-size="15.5">Graph scores</text>
+    <text x="490" y="246" text-anchor="middle" class="muted">adjacency F1,</text>
+    <text x="490" y="266" text-anchor="middle" class="muted">arrowhead F1, SHD</text>
+    <rect class="box-accent" x="605" y="190" width="170" height="96" rx="12"/>
+    <text x="690" y="220" text-anchor="middle" font-weight="700" font-size="15.5">Adjustment sets</text>
+    <text x="690" y="246" text-anchor="middle" class="muted">valid in the true</text>
+    <text x="690" y="266" text-anchor="middle" class="muted">graph, for every pair?</text>
+    <rect class="box-accent" x="805" y="190" width="190" height="96" rx="12"/>
+    <text x="900" y="220" text-anchor="middle" font-weight="700" font-size="15.5">Answers</text>
+    <text x="900" y="246" text-anchor="middle" class="muted">error of P(y | do(x))</text>
+    <text x="900" y="266" text-anchor="middle" class="muted">against the exact truth</text>
+    <text x="200" y="232" class="muted" font-size="13" font-style="italic">compared with the truth</text>
+  </g>
+  <g class="edge" marker-end="url(#bf-arrow)">
+    <path d="M177 68 H201"/>
+    <path d="M377 68 H401"/>
+    <path d="M577 68 H601"/>
+    <path d="M777 68 H801"/>
+    <path d="M880 118 C 820 150, 560 150, 495 186"/>
+    <path d="M890 118 C 850 150, 720 150, 695 186"/>
+    <path d="M900 118 V 186"/>
+  </g>
+  <path class="edge" d="M90 118 V 250 H 398" stroke-dasharray="6 5" marker-end="url(#bf-arrow)"/>
+</svg>
