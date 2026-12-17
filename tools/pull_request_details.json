@@ -371,8 +371,16 @@
   "additions": 648,
   "changedFiles": 10,
   "deletions": 51,
+  "mergedAt": "2026-12-17T14:31:11Z",
+  "state": "MERGED",
+  "title": "Score graphs of nonlinear data by the generalized score"
+ },
+ "1261": {
+  "additions": 768,
+  "changedFiles": 18,
+  "deletions": 59,
   "mergedAt": null,
   "state": "OPEN",
-  "title": "Score graphs of nonlinear data by the generalized score"
+  "title": "Benchmark learners on data with deterministic relations, and add DGES"
  }
 }

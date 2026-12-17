@@ -6,7 +6,7 @@ hide:
 # Learners
 
 <p class="lead">No causal learner is right for every dataset: each rests on assumptions
-about the data. CRAM now has ten learning algorithms in nineteen setups, every one
+about the data. CRAM now has ten learning algorithms in twenty setups, every one
 benchmarked on the same datasets, so the choice can follow the evidence.</p>
 
 ## Which learner for which data
@@ -34,7 +34,7 @@ In detail:
 |---|---|---|---|---|
 | **PC** | independence tests: G² on levels; Fisher's z, KCI or RCIT on numbers | no hidden common cause | equivalence class (CPDAG) | [#860](https://github.com/cram2/cognitive_robot_abstract_machine/pull/860), [#1180](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1180) |
 | **FCI** | the same tests | hidden common causes allowed | partial ancestral graph | [#1055](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1055), [#1180](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1180) |
-| **GES** | a score: BDeu on levels, BIC on numbers | no hidden common cause | equivalence class | [#918](https://github.com/cram2/cognitive_robot_abstract_machine/pull/918), [#1180](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1180) |
+| **GES** | a score: BDeu on levels; BIC or the generalized score on numbers | no hidden common cause | equivalence class | [#918](https://github.com/cram2/cognitive_robot_abstract_machine/pull/918), [#1180](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1180), [#1251](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1251) |
 | **GRaSP** | the same scores, searched over orders of the variables | no hidden common cause | equivalence class | [#1156](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1156) |
 | **BOSS** | the same scores, best order then backward phase | no hidden common cause | equivalence class | [#1172](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1172) |
 | **Exact search** | BIC, best graph found exactly (A\* or dynamic programming) | linear Gaussian, no hidden cause; up to ~15 variables | equivalence class | [#1189](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1189) |
@@ -122,6 +122,15 @@ score-based search whose graph breaks the given tiers is refused rather than tru
     arrowhead F1 0.59–0.77) and gives fewer invalid sets than PC, GES, FCI and
     DirectLiNGAM. Its wrong answers fall from 26% at 250 rows to 7% at 4,000.
 
+-   __Generalized score__ · [#1251](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1251)
+
+    ---
+
+    A score for nonlinear data, with cram's own greedy equivalence search. On nonlinear
+    data it finds edges better than GES and BOSS with BIC (adjacency F1 0.81 against
+    0.65–0.70) and ties PC (kernel), with the highest arrowhead F1 (0.49). causal-learn's
+    version oriented no edge, a bug fixed by writing the score anew.
+
 -   __FCI__ · [#1138](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1138)
 
     ---
@@ -133,6 +142,7 @@ score-based search whose graph breaks the given tiers is refused rather than tru
 </div>
 
 !!! note "In review"
-    The **generalized score** for nonlinear data, with cram's own greedy equivalence
-    search, is open as [#1251](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1251).
-    Its results join this page when it merges.
+    **DGES**, determinism-aware greedy equivalence search, and a benchmark on data where some
+    variables are exact functions of others, is open as
+    [#1261](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1261). Its results join
+    this page when it merges.

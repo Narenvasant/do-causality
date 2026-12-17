@@ -76,7 +76,7 @@ so a learner cannot win by reading the order off the scale.
   (Demšar, 2006), Holm-corrected over all tests of a table.
 - **Nothing dropped.** Each run is its own process with a time and memory limit. A run
   that refuses (say, its graph breaks the tiers) is counted as refused, a run that hits
-  the limit as timed out. Of 33,730 runs, 30,069 finished, 3,189 were refused, 472 timed
+  the limit as timed out. Of 34,270 runs, 30,420 finished, 3,378 were refused, 472 timed
   out and **none failed**.
 - **Assumptions recorded.** Every row records whether the learner's assumptions hold for
   its dataset, so results can be read where they should hold and where they should not.

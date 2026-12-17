@@ -1,11 +1,6 @@
----
-hide:
-  - navigation
----
-
 # Timeline
 
-<p class="lead">Every piece of this work went into <a href="https://github.com/cram2/cognitive_robot_abstract_machine">CRAM</a> as a reviewed pull request: <strong>46 merged</strong>, about <strong>47,000 lines</strong> added. Each one is linked, so every claim on this site can be checked at its source.</p>
+<p class="lead">Every piece of this work went into <a href="https://github.com/cram2/cognitive_robot_abstract_machine">CRAM</a> as a reviewed pull request: <strong>47 merged</strong>, about <strong>48,000 lines</strong> added. Each one is linked, so every claim on this site can be checked at its source.</p>
 
 ## Causal circuits
 
@@ -271,8 +266,13 @@ hide:
 <div>CAM-UV: mixed graphs with hidden variables from nonlinear additive data.</div>
 </div>
 <div class="event">
-<div class="date">in review · #1251 · +648 lines</div>
+<div class="date">17 Dec 2026 · #1251 · +648 lines</div>
 <div class="title"><a href="https://github.com/cram2/cognitive_robot_abstract_machine/pull/1251">Score graphs of nonlinear data by the generalized score</a></div>
 <div>The generalized score for nonlinear data, with its own greedy equivalence search.</div>
+</div>
+<div class="event">
+<div class="date">in review · #1261 · +768 lines</div>
+<div class="title"><a href="https://github.com/cram2/cognitive_robot_abstract_machine/pull/1261">Benchmark learners on data with deterministic relations, and add DGES</a></div>
+<div>DGES and a benchmark on data where some variables are exact functions of others.</div>
 </div>
 </div>

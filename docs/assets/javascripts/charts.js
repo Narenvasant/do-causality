@@ -28,6 +28,7 @@
     "FCI (RCIT)",
     "GES (BDeu)",
     "GES (BIC)",
+    "GES (generalized score)",
     "GRaSP (BDeu)",
     "GRaSP (BIC)",
     "BOSS (BDeu)",

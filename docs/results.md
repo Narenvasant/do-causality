@@ -1,7 +1,7 @@
 # Robustness results
 
 <p class="lead">How well does each learner do on each kind of data, with and without
-hidden causes? Every chart below is drawn from the same 33,730 runs; hover any mark for
+hidden causes? Every chart below is drawn from the same 34,270 runs; hover any mark for
 its numbers, or open "Show the numbers" under a chart for the table.</p>
 
 ## The robustness matrix
@@ -11,6 +11,12 @@ A dashed outline marks the cells where the learner's own assumptions hold: there
 should do well; elsewhere the matrix shows how gracefully it degrades.
 
 <div class="chart" data-chart="matrix" data-metric="adjacency_f1"></div>
+
+!!! note "Read PC (KCI) and GES (generalized score) with care"
+    Both cost cubically in the rows, so they run only on 250 rows, where every learner does
+    worse; the other rows average 250 to 4,000 rows. Compared on the same 250-row datasets,
+    GES with the generalized score finds the edges of nonlinear data best together with PC
+    (KCI) ([#1251](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1251)).
 
 What it shows:
 

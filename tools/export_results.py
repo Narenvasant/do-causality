@@ -63,6 +63,7 @@ SOURCES = [
     Learner("FAST_CAUSAL_INFERENCE_FISHER_Z", "FCI (Fisher z)", "hidden", 1180, "sldb_cont", "numbers", True),
     Learner("FAST_CAUSAL_INFERENCE_RANDOMIZED_KERNEL", "FCI (RCIT)", "hidden", 1180, "sldb_cont", "numbers", True),
     Learner("GREEDY_EQUIVALENCE_SEARCH_INFORMATION_CRITERION", "GES (BIC)", "score", 1180, "sldb_cont", "numbers", False),
+    Learner("GREEDY_EQUIVALENCE_SEARCH_GENERALIZED_SCORE", "GES (generalized score)", "score", 1251, "sldb_ext_generalized_v2", "numbers", False),
     Learner("GREEDY_RELAXATIONS_INFORMATION_CRITERION", "GRaSP (BIC)", "order", 1180, "sldb_cont", "numbers", False),
     Learner("BEST_ORDER_SCORE_SEARCH_INFORMATION_CRITERION", "BOSS (BIC)", "order", 1180, "sldb_cont", "numbers", False),
     Learner("EXACT_SEARCH_INFORMATION_CRITERION", "Exact search (BIC)", "exact", 1189, "sldb_exact", "numbers", False),
