@@ -38,6 +38,7 @@ The site is published by GitHub Actions on every push to `main`.
 | `tools/export_results.py` | reads the benchmark's run databases into `docs/assets/data/benchmark.json` |
 | `tools/make_timeline.py` | writes the timeline from `tools/pull_requests.json` and GitHub |
 | `tools/animations/scenes.py` | the explainer animations, rendered with [Manim](https://www.manim.community/) |
+| `tools/video/do_causality_video.py` | the narrated overview video, made with [krrollywood](https://github.com/cram2/krrollywood): a Minto pyramid in its animated look, with the benchmark and the robots as exhibits |
 | `tools/compress_videos.sh` | encodes the robot recordings for the web |
 | `tools/make_diagrams.py` | the generated diagrams: graph kinds, the learner family, the Panda and pouring graphs |
 | `tools/export_panda.py` | reads the Panda demo's recorded runs into `docs/assets/data/panda.json` |

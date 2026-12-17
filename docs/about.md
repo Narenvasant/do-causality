@@ -63,5 +63,8 @@ checks them, and the failure diagnosis that puts them to work on real plans.
   the timeline from GitHub by
   [`tools/make_timeline.py`](https://github.com/Narenvasant/do-causality/blob/main/tools/make_timeline.py);
   the animations with [Manim](https://www.manim.community/) by
-  [`tools/animations`](https://github.com/Narenvasant/do-causality/tree/main/tools/animations).
+  [`tools/animations`](https://github.com/Narenvasant/do-causality/tree/main/tools/animations);
+  the narrated overview with [krrollywood](https://github.com/cram2/krrollywood), CRAM's
+  video tool, by
+  [`tools/video`](https://github.com/Narenvasant/do-causality/tree/main/tools/video).
 - It is updated as new pull requests merge.

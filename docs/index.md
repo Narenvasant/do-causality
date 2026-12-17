@@ -27,6 +27,13 @@ a benchmark that checks every step against the truth.
   <div class="stat"><span class="value">exact</span><span class="label">P(y | do(x)) from one pass through a circuit</span></div>
 </div>
 
+## The work in a few minutes
+
+<figure markdown>
+<div class="video"><video controls preload="metadata" playsinline poster="assets/videos/do_causality_overview.jpg"><source src="assets/videos/do_causality_overview.mp4" type="video/mp4"></video></div>
+<figcaption>A narrated, subtitled overview, made with <a href="https://github.com/cram2/krrollywood">krrollywood</a>: the question, the answer, and the evidence under it, from the benchmark's numbers to the robots.</figcaption>
+</figure>
+
 ## The idea in one picture
 
 <div class="diagram">
