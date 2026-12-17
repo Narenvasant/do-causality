@@ -15,6 +15,10 @@ This site collects my work on **causal reasoning for robots** in
 abstract machine: causal circuits, causal graphs learned from data, the benchmark that
 checks them, and the failure diagnosis that puts them to work on real plans.
 
+The causal work is part of **krrood-probabilistic-models**, CRAM's package for
+probabilistic circuits, written by Tom Schierenbeck and contributors. Its visual tour is
+[Probabilistic models in CRAM](https://narenvasant.github.io/probabilistic-models/).
+
 ## What I can help with
 
 <div class="grid cards" markdown>

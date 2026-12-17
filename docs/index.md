@@ -27,6 +27,11 @@ a benchmark that checks every step against the truth.
   <div class="stat"><span class="value">exact</span><span class="label">P(y | do(x)) from one pass through a circuit</span></div>
 </div>
 
+!!! tip "Part of a bigger package"
+    The causal circuits and causal structure live in **krrood-probabilistic-models**, CRAM's
+    package for probabilistic circuits. Take its visual tour:
+    [Probabilistic models in CRAM](https://narenvasant.github.io/probabilistic-models/).
+
 ## The work in a few minutes
 
 <figure markdown>

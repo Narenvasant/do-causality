@@ -10,6 +10,11 @@ answers <em>what happens if I do X</em> exactly, and refuses when it cannot.</p>
 
 ## What a circuit is
 
+!!! info "More on circuits"
+    Circuits, their properties, their two representations and how they are learned are
+    shown on [Probabilistic models in CRAM](https://narenvasant.github.io/probabilistic-models/circuits/),
+    the visual tour of the package these causal circuits belong to.
+
 A probabilistic circuit is a learned distribution written as a graph of **sums**
 (mixtures) and **products** (independent parts) over simple distributions at the
 leaves. Any marginal or conditional probability is one bottom-up pass through it, so

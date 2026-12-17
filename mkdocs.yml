@@ -131,6 +131,9 @@ extra:
     - icon: material/robot-industrial
       link: https://github.com/cram2/cognitive_robot_abstract_machine
       name: CRAM on GitHub
+    - icon: material/chart-bell-curve
+      link: https://narenvasant.github.io/probabilistic-models/
+      name: Probabilistic models in CRAM, the package this is part of
     - icon: material/school
       link: https://ai.uni-bremen.de/team/naren_vasantakumaar
       name: AICOR Institute for Artificial Intelligence, University of Bremen
