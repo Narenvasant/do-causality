@@ -19,6 +19,17 @@ Read the full comparison, cell by cell, in the [robustness matrix](results.md#th
 
 ## The family
 
+Three ways to learn a graph: test which variables are independent, search for the graph
+with the best score, or fit the functions and test what is left over. Each learner needs
+its kind of data and returns its kind of graph (blue badge);
+[see the graph kinds side by side](graphs.md#one-truth-seven-kinds-of-graph).
+
+<div class="diagram">
+--8<-- "assets/diagrams/learner-family.svg"
+</div>
+
+In detail:
+
 | learner | looks at | assumes | returns | added in |
 |---|---|---|---|---|
 | **PC** | independence tests: G² on levels; Fisher's z, KCI or RCIT on numbers | no hidden common cause | equivalence class (CPDAG) | [#860](https://github.com/cram2/cognitive_robot_abstract_machine/pull/860), [#1180](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1180) |

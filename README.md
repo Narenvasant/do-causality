@@ -22,7 +22,7 @@ why their plans failed. Every number on the site links to the pull request that 
 | [Causal graphs](https://narenvasant.github.io/do-causality/graphs/) | learning the graph, choosing adjustment sets, hidden common causes |
 | [Learners](https://narenvasant.github.io/do-causality/learners/) | ten learning algorithms, and which one to use for which data |
 | [Benchmark](https://narenvasant.github.io/do-causality/benchmark/) | how the benchmark is built, the robustness results, real networks |
-| [Robots](https://narenvasant.github.io/do-causality/robots/) | causal failure diagnosis on Tracy, the PR2 and the HSR, with videos |
+| [Robots](https://narenvasant.github.io/do-causality/robots/) | the Panda tower demo's causal identification and correction, the HSR pouring water and beer, Tracy picking from clutter, grasp diagnosis |
 
 ## Building it
 
@@ -39,6 +39,8 @@ The site is published by GitHub Actions on every push to `main`.
 | `tools/make_timeline.py` | writes the timeline from `tools/pull_requests.json` and GitHub |
 | `tools/animations/scenes.py` | the explainer animations, rendered with [Manim](https://www.manim.community/) |
 | `tools/compress_videos.sh` | encodes the robot recordings for the web |
+| `tools/make_diagrams.py` | the generated diagrams: graph kinds, the learner family, the Panda and pouring graphs |
+| `tools/export_panda.py` | reads the Panda demo's recorded runs into `docs/assets/data/panda.json` |
 
 The charts are drawn in the browser with [Vega-Lite](https://vega.github.io/vega-lite/) from
 `benchmark.json`, with a colour palette checked for colour-vision deficiencies in light and dark mode.

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 612" role="img" aria-label="The same true graph as each kind of graph a learner returns">
+<defs>
+<marker id="zoo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="zoo-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--series-2)"/></marker>
+<marker id="zoo-circle" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><circle cx="5" cy="5" r="3.4" class="node" style="stroke-width:1.6"/></marker>
+</defs>
+<rect class="box" x="8" y="8" width="240" height="290" rx="14"/>
+<text x="22" y="34" text-anchor="start" font-size="15" font-weight="700">True graph</text>
+<text x="22" y="53" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">what generated the data</text>
+<path class="edge" style="" d="M62.4 90.4 L103.6 125.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M173.6 90.4 L132.4 125.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M118.0 157.0 L118.0 194.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M193.0 154.7 L133.0 201.3" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M208.0 162.0 L208.0 194.0" marker-end="url(#zoo-arrow)"/>
+<circle class="node" cx="48" cy="78" r="17"/><text x="48" y="83" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="188" cy="78" r="17"/><text x="188" y="83" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="118" cy="138" r="17"/><text x="118" y="143" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="118" cy="213" r="17"/><text x="118" y="218" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<circle class="node" cx="208" cy="213" r="17"/><text x="208" y="218" text-anchor="middle" font-weight="700" font-size="14">V</text>
+<circle class="hidden-node" cx="208" cy="143" r="17"/><text x="208" y="148" text-anchor="middle" class="muted" font-weight="700" font-size="14">H</text>
+<text x="22" y="260" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">H is hidden: a common cause</text>
+<text x="22" y="277" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">of W and V nobody records</text>
+<rect class="box" x="258" y="8" width="240" height="290" rx="14"/>
+<text x="272" y="34" text-anchor="start" font-size="15" font-weight="700">CPDAG</text>
+<text x="272" y="53" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">PC · GES · GRaSP · BOSS · exact</text>
+<path class="edge" style="" d="M312.4 90.4 L353.6 125.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M423.6 90.4 L382.4 125.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M368.0 157.0 L368.0 194.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="stroke:var(--series-2)" d="M439.0 213.0 L387.0 213.0" marker-end="url(#zoo-wrong)"/>
+<circle class="node" cx="298" cy="78" r="17"/><text x="298" y="83" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="438" cy="78" r="17"/><text x="438" y="83" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="368" cy="138" r="17"/><text x="368" y="143" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="368" cy="213" r="17"/><text x="368" y="218" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<circle class="node" cx="458" cy="213" r="17"/><text x="458" y="218" text-anchor="middle" font-weight="700" font-size="14">V</text>
+<text x="272" y="260" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">assumes no hidden cause, so the</text>
+<text x="272" y="277" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">shared cause becomes V → W (false)</text>
+<rect class="box" x="508" y="8" width="240" height="290" rx="14"/>
+<text x="522" y="34" text-anchor="start" font-size="15" font-weight="700">MAG</text>
+<text x="522" y="53" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">the target once H is hidden</text>
+<path class="edge" style="" d="M562.4 90.4 L603.6 125.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M673.6 90.4 L632.4 125.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M618.0 157.0 L618.0 194.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M689.0 213.0 L637.0 213.0" marker-start="url(#zoo-arrow)" marker-end="url(#zoo-arrow)"/>
+<circle class="node" cx="548" cy="78" r="17"/><text x="548" y="83" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="688" cy="78" r="17"/><text x="688" y="83" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="618" cy="138" r="17"/><text x="618" y="143" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="618" cy="213" r="17"/><text x="618" y="218" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<circle class="node" cx="708" cy="213" r="17"/><text x="708" y="218" text-anchor="middle" font-weight="700" font-size="14">V</text>
+<text x="522" y="260" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">V ↔ W: a hidden common cause,</text>
+<text x="522" y="277" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">no causal path between them</text>
+<rect class="box" x="758" y="8" width="240" height="290" rx="14"/>
+<text x="772" y="34" text-anchor="start" font-size="15" font-weight="700">PAG</text>
+<text x="772" y="53" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">FCI</text>
+<path class="edge" style="" d="M812.4 90.4 L853.6 125.6" marker-start="url(#zoo-circle)" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M923.6 90.4 L882.4 125.6" marker-start="url(#zoo-circle)" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M868.0 157.0 L868.0 194.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M939.0 213.0 L887.0 213.0" marker-start="url(#zoo-circle)" marker-end="url(#zoo-arrow)"/>
+<circle class="node" cx="798" cy="78" r="17"/><text x="798" y="83" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="938" cy="78" r="17"/><text x="938" y="83" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="868" cy="138" r="17"/><text x="868" y="143" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="868" cy="213" r="17"/><text x="868" y="218" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<circle class="node" cx="958" cy="213" r="17"/><text x="958" y="218" text-anchor="middle" font-weight="700" font-size="14">V</text>
+<text x="772" y="260" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">o marks what the data cannot</text>
+<text x="772" y="277" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">settle: V o→ W may be V ↔ W</text>
+<rect class="box" x="8" y="310" width="240" height="290" rx="14"/>
+<text x="22" y="336" text-anchor="start" font-size="15" font-weight="700">Mixed graph</text>
+<text x="22" y="355" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">RCD · CAM-UV</text>
+<path class="edge" style="" d="M62.4 392.4 L103.6 427.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M173.6 392.4 L132.4 427.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M118.0 459.0 L118.0 496.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M189.0 515.0 L137.0 515.0" marker-start="url(#zoo-arrow)" marker-end="url(#zoo-arrow)"/>
+<circle class="node" cx="48" cy="380" r="17"/><text x="48" y="385" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="188" cy="380" r="17"/><text x="188" y="385" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="118" cy="440" r="17"/><text x="118" y="445" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="118" cy="515" r="17"/><text x="118" y="520" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<circle class="node" cx="208" cy="515" r="17"/><text x="208" y="520" text-anchor="middle" font-weight="700" font-size="14">V</text>
+<text x="22" y="562" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">directed edges, plus ↔ for</text>
+<text x="22" y="579" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">pairs that share a hidden cause</text>
+<rect class="box" x="258" y="310" width="240" height="290" rx="14"/>
+<text x="272" y="336" text-anchor="start" font-size="15" font-weight="700">DAG</text>
+<text x="272" y="355" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">DirectLiNGAM</text>
+<path class="edge" style="" d="M312.4 392.4 L353.6 427.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M423.6 392.4 L382.4 427.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M368.0 459.0 L368.0 496.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="stroke:var(--series-2)" d="M439.0 515.0 L387.0 515.0" marker-end="url(#zoo-wrong)"/>
+<circle class="node" cx="298" cy="380" r="17"/><text x="298" y="385" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="438" cy="380" r="17"/><text x="438" y="385" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="368" cy="440" r="17"/><text x="368" y="445" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="368" cy="515" r="17"/><text x="368" y="520" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<circle class="node" cx="458" cy="515" r="17"/><text x="458" y="520" text-anchor="middle" font-weight="700" font-size="14">V</text>
+<text x="272" y="562" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">every edge directed; with a hidden</text>
+<text x="272" y="579" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">cause it must still pick one</text>
+<rect class="box" x="508" y="310" width="240" height="290" rx="14"/>
+<text x="522" y="336" text-anchor="start" font-size="15" font-weight="700">With a regime</text>
+<text x="522" y="355" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">CD-NOD, data from several regimes</text>
+<path class="edge" style="" d="M562.4 392.4 L603.6 427.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M673.6 392.4 L632.4 427.6" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M618.0 459.0 L618.0 496.0" marker-end="url(#zoo-arrow)"/>
+<path class="edge" style="" d="M555.8 463.3 L600.2 446.7" marker-end="url(#zoo-arrow)"/>
+<circle class="node" cx="548" cy="380" r="17"/><text x="548" y="385" text-anchor="middle" font-weight="700" font-size="14">X</text>
+<circle class="node" cx="688" cy="380" r="17"/><text x="688" y="385" text-anchor="middle" font-weight="700" font-size="14">Z</text>
+<circle class="node" cx="618" cy="440" r="17"/><text x="618" y="445" text-anchor="middle" font-weight="700" font-size="14">Y</text>
+<circle class="node" cx="618" cy="515" r="17"/><text x="618" y="520" text-anchor="middle" font-weight="700" font-size="14">W</text>
+<rect class="box-accent" x="519" y="455" width="38" height="30" rx="6"/><text x="538" y="475" text-anchor="middle" font-weight="700" font-size="14">R</text>
+<text x="522" y="562" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">R → Y: Y's mechanism changed</text>
+<text x="522" y="579" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">between the regimes</text>
+<rect class="box-accent" x="758" y="310" width="240" height="290" rx="14"/>
+<text x="772" y="336" text-anchor="start" font-size="15" font-weight="700">Edge marks</text>
+<text x="776" y="381" text-anchor="start" font-size="13" font-weight="700">A</text>
+<path class="edge" style="" d="M794.0 376.0 L856.0 376.0" marker-end="url(#zoo-arrow)"/>
+<text x="866" y="381" text-anchor="start" font-size="13" font-weight="700">B</text>
+<text x="884" y="381" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">A causes B</text>
+<text x="776" y="423" text-anchor="start" font-size="13" font-weight="700">A</text>
+<path class="edge" style="" d="M794.0 418.0 L856.0 418.0" />
+<text x="866" y="423" text-anchor="start" font-size="13" font-weight="700">B</text>
+<text x="884" y="423" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">one causes other</text>
+<text x="776" y="465" text-anchor="start" font-size="13" font-weight="700">A</text>
+<path class="edge" style="" d="M794.0 460.0 L856.0 460.0" marker-start="url(#zoo-arrow)" marker-end="url(#zoo-arrow)"/>
+<text x="866" y="465" text-anchor="start" font-size="13" font-weight="700">B</text>
+<text x="884" y="465" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">hidden cause</text>
+<text x="776" y="507" text-anchor="start" font-size="13" font-weight="700">A</text>
+<path class="edge" style="" d="M794.0 502.0 L856.0 502.0" marker-start="url(#zoo-circle)" marker-end="url(#zoo-arrow)"/>
+<text x="866" y="507" text-anchor="start" font-size="13" font-weight="700">B</text>
+<text x="884" y="507" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">not settled at A</text>
+<text x="776" y="549" text-anchor="start" font-size="13" font-weight="700">A</text>
+<path class="edge" style="stroke:var(--series-2)" d="M794.0 544.0 L856.0 544.0" marker-end="url(#zoo-wrong)"/>
+<text x="866" y="549" text-anchor="start" font-size="13" font-weight="700">B</text>
+<text x="884" y="549" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">false edge</text>
+</svg>

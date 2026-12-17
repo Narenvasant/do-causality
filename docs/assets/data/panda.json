@@ -1,0 +1,562 @@
+{
+ "note": "Each action's tree, fitted on the successful attempts, is a causal circuit: the action's parameters are the causes, the cubes' final heights the effects. A failed attempt is judged against the height of the cube it stacked.",
+ "graph": {
+  "nodes": [
+   {
+    "id": "pre_approach_linear_velocity",
+    "label": "pre_approach_linear_velocity",
+    "kind": "pick-up parameter"
+   },
+   {
+    "id": "grasp_linear_velocity",
+    "label": "grasp_linear_velocity",
+    "kind": "pick-up parameter"
+   },
+   {
+    "id": "grasp_closing_velocity",
+    "label": "grasp_closing_velocity",
+    "kind": "pick-up parameter"
+   },
+   {
+    "id": "grasp_stall_min_time",
+    "label": "grasp_stall_min_time",
+    "kind": "pick-up parameter"
+   },
+   {
+    "id": "lift_linear_velocity",
+    "label": "lift_linear_velocity",
+    "kind": "pick-up parameter"
+   },
+   {
+    "id": "object_friction",
+    "label": "object_friction",
+    "kind": "pick-up parameter"
+   },
+   {
+    "id": "transport_linear_velocity",
+    "label": "transport_linear_velocity",
+    "kind": "place parameter"
+   },
+   {
+    "id": "placing_linear_velocity",
+    "label": "placing_linear_velocity",
+    "kind": "place parameter"
+   },
+   {
+    "id": "release_opening_velocity",
+    "label": "release_opening_velocity",
+    "kind": "place parameter"
+   },
+   {
+    "id": "retract_linear_velocity",
+    "label": "retract_linear_velocity",
+    "kind": "place parameter"
+   },
+   {
+    "id": "stacked_cube_final_z",
+    "label": "Final height of the stacked cube",
+    "kind": "effect"
+   }
+  ],
+  "edges": [
+   {
+    "source": "pre_approach_linear_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "grasp_linear_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "grasp_closing_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "grasp_stall_min_time",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "lift_linear_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "object_friction",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "transport_linear_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "placing_linear_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "release_opening_velocity",
+    "target": "stacked_cube_final_z"
+   },
+   {
+    "source": "retract_linear_velocity",
+    "target": "stacked_cube_final_z"
+   }
+  ],
+  "notes": [
+   {
+    "title": "pick up: 6 causes",
+    "text": "Fitted tree pickup_jpt.json; a parameter is anomalous when the successful attempts support its value at most 25% as well as its perfect value."
+   },
+   {
+    "title": "place: 4 causes",
+    "text": "Fitted tree place_jpt.json; a parameter is anomalous when the successful attempts support its value at most 25% as well as its perfect value."
+   }
+  ]
+ },
+ "runs": [
+  {
+   "run": "tower1_cube1_attempt1",
+   "title": "Tower 1 · cube1 onto cube0 · attempt 1",
+   "cube": "cube1",
+   "succeeded": false,
+   "outcome": "cube1 slid out of the fingers and stayed where it stood.",
+   "primary_cause": "grasp_closing_velocity, placing_linear_velocity",
+   "parameters": {
+    "pick-up": {
+     "pre_approach_linear_velocity": 0.22437736638035452,
+     "grasp_linear_velocity": 0.0664014304383554,
+     "grasp_closing_velocity": 0.27504511958064576,
+     "grasp_stall_min_time": 0.5410847074586821,
+     "lift_linear_velocity": 0.08280384438239138,
+     "object_friction": 0.03627840403167286
+    },
+    "place": {
+     "transport_linear_velocity": 0.12786301853594922,
+     "placing_linear_velocity": 0.11899193054974266,
+     "release_opening_velocity": 0.0902869250698494,
+     "retract_linear_velocity": 0.231557858240398
+    }
+   }
+  },
+  {
+   "run": "tower1_cube1_attempt2",
+   "title": "Tower 1 · cube1 onto cube0 · attempt 2",
+   "cube": "cube1",
+   "succeeded": true,
+   "outcome": "cube1 rests on cube0.",
+   "primary_cause": null,
+   "parameters": {
+    "pick-up": {
+     "grasp_closing_velocity": 0.1188842672854662,
+     "object_friction": 1.3090284317731857,
+     "grasp_stall_min_time": 0.43170609325170517,
+     "pre_approach_linear_velocity": 0.14685764536261559,
+     "lift_linear_velocity": 0.14166978932917118,
+     "grasp_linear_velocity": 0.08913088031113148
+    },
+    "place": {
+     "placing_linear_velocity": 0.06057514622807503,
+     "retract_linear_velocity": 0.09566115867346525,
+     "transport_linear_velocity": 0.10488688573241234,
+     "release_opening_velocity": 0.08204028755426407
+    }
+   }
+  },
+  {
+   "run": "tower1_cube2_attempt1",
+   "title": "Tower 1 · cube2 onto cube1 · attempt 1",
+   "cube": "cube2",
+   "succeeded": false,
+   "outcome": "cube2 slid out of the fingers and stayed where it stood.",
+   "primary_cause": "pre_approach_linear_velocity, placing_linear_velocity",
+   "parameters": {
+    "pick-up": {
+     "pre_approach_linear_velocity": 0.26222335483431586,
+     "grasp_linear_velocity": 0.16594276278050946,
+     "grasp_closing_velocity": 0.31272412069680333,
+     "grasp_stall_min_time": 0.47012640133780687,
+     "lift_linear_velocity": 0.12266367834050858,
+     "object_friction": 0.03868750784082499
+    },
+    "place": {
+     "transport_linear_velocity": 0.08287821794197006,
+     "placing_linear_velocity": 0.17270701807843636,
+     "release_opening_velocity": 0.1465051862309623,
+     "retract_linear_velocity": 0.15705963455183178
+    }
+   }
+  },
+  {
+   "run": "tower1_cube2_attempt2",
+   "title": "Tower 1 · cube2 onto cube1 · attempt 2",
+   "cube": "cube2",
+   "succeeded": true,
+   "outcome": "cube2 rests on cube1.",
+   "primary_cause": null,
+   "parameters": {
+    "pick-up": {
+     "pre_approach_linear_velocity": 0.14685764536261559,
+     "grasp_closing_velocity": 0.1188842672854662,
+     "object_friction": 1.3090284317731857,
+     "grasp_linear_velocity": 0.08913088031113148,
+     "grasp_stall_min_time": 0.43170609325170517,
+     "lift_linear_velocity": 0.14166978932917118
+    },
+    "place": {
+     "placing_linear_velocity": 0.06057514622807503,
+     "release_opening_velocity": 0.08204028755426407,
+     "retract_linear_velocity": 0.09566115867346525,
+     "transport_linear_velocity": 0.10488688573241234
+    }
+   }
+  },
+  {
+   "run": "tower1_cube3_attempt1",
+   "title": "Tower 1 · cube3 onto cube2 · attempt 1",
+   "cube": "cube3",
+   "succeeded": false,
+   "outcome": "cube3 slid out of the fingers and stayed where it stood.",
+   "primary_cause": "grasp_linear_velocity, placing_linear_velocity",
+   "parameters": {
+    "pick-up": {
+     "pre_approach_linear_velocity": 0.1455256364476847,
+     "grasp_linear_velocity": 0.27002872048066273,
+     "grasp_closing_velocity": 0.1845470517931198,
+     "grasp_stall_min_time": 0.3357508266755339,
+     "lift_linear_velocity": 0.16830798045605935,
+     "object_friction": 0.04032309185553349
+    },
+    "place": {
+     "transport_linear_velocity": 0.17558108450548549,
+     "placing_linear_velocity": 0.1447639566957593,
+     "release_opening_velocity": 0.18015747021055178,
+     "retract_linear_velocity": 0.14155094885307692
+    }
+   }
+  },
+  {
+   "run": "tower1_cube3_attempt2",
+   "title": "Tower 1 · cube3 onto cube2 · attempt 2",
+   "cube": "cube3",
+   "succeeded": true,
+   "outcome": "cube3 rests on cube2.",
+   "primary_cause": null,
+   "parameters": {
+    "pick-up": {
+     "grasp_linear_velocity": 0.08913088031113148,
+     "object_friction": 1.3090284317731857,
+     "grasp_closing_velocity": 0.1188842672854662,
+     "lift_linear_velocity": 0.14166978932917118,
+     "grasp_stall_min_time": 0.43170609325170517,
+     "pre_approach_linear_velocity": 0.14685764536261559
+    },
+    "place": {
+     "placing_linear_velocity": 0.06057514622807503,
+     "release_opening_velocity": 0.08204028755426407,
+     "transport_linear_velocity": 0.10488688573241234,
+     "retract_linear_velocity": 0.09566115867346525
+    }
+   }
+  }
+ ],
+ "diagnoses": [
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp closing velocity",
+   "failed_value": 0.275,
+   "failed_support": 0.0,
+   "corrected_value": 0.1189,
+   "corrected_support": 0.09317,
+   "verdict": "primary cause"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "pick up",
+   "parameter": "object friction",
+   "failed_value": 0.0363,
+   "failed_support": 0.0,
+   "corrected_value": 1.309,
+   "corrected_support": 0.00714,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp stall min time",
+   "failed_value": 0.5411,
+   "failed_support": 0.00486,
+   "corrected_value": 0.4317,
+   "corrected_support": 0.03736,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "pick up",
+   "parameter": "pre approach linear velocity",
+   "failed_value": 0.2244,
+   "failed_support": 0.01128,
+   "corrected_value": 0.1469,
+   "corrected_support": 0.07549,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "pick up",
+   "parameter": "lift linear velocity",
+   "failed_value": 0.0828,
+   "failed_support": 0.03328,
+   "corrected_value": 0.1417,
+   "corrected_support": 0.10969,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp linear velocity",
+   "failed_value": 0.0664,
+   "failed_support": 0.09914,
+   "corrected_value": 0.0891,
+   "corrected_support": 0.06424,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "place",
+   "parameter": "placing linear velocity",
+   "failed_value": 0.119,
+   "failed_support": 0.0,
+   "corrected_value": 0.0606,
+   "corrected_support": 0.16763,
+   "verdict": "primary cause"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "place",
+   "parameter": "retract linear velocity",
+   "failed_value": 0.2316,
+   "failed_support": 0.0,
+   "corrected_value": 0.0957,
+   "corrected_support": 0.10805,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "place",
+   "parameter": "transport linear velocity",
+   "failed_value": 0.1279,
+   "failed_support": 0.01385,
+   "corrected_value": 0.1049,
+   "corrected_support": 0.08178,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube1 onto cube0 · attempt 1",
+   "action": "place",
+   "parameter": "release opening velocity",
+   "failed_value": 0.0903,
+   "failed_support": 0.10191,
+   "corrected_value": 0.082,
+   "corrected_support": 0.15359,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "pick up",
+   "parameter": "pre approach linear velocity",
+   "failed_value": 0.2622,
+   "failed_support": 0.0,
+   "corrected_value": 0.1469,
+   "corrected_support": 0.07549,
+   "verdict": "primary cause"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp closing velocity",
+   "failed_value": 0.3127,
+   "failed_support": 0.0,
+   "corrected_value": 0.1189,
+   "corrected_support": 0.09317,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "pick up",
+   "parameter": "object friction",
+   "failed_value": 0.0387,
+   "failed_support": 0.0,
+   "corrected_value": 1.309,
+   "corrected_support": 0.00714,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp linear velocity",
+   "failed_value": 0.1659,
+   "failed_support": 0.00867,
+   "corrected_value": 0.0891,
+   "corrected_support": 0.06424,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp stall min time",
+   "failed_value": 0.4701,
+   "failed_support": 0.03202,
+   "corrected_value": 0.4317,
+   "corrected_support": 0.03736,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "pick up",
+   "parameter": "lift linear velocity",
+   "failed_value": 0.1227,
+   "failed_support": 0.11607,
+   "corrected_value": 0.1417,
+   "corrected_support": 0.10969,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "place",
+   "parameter": "placing linear velocity",
+   "failed_value": 0.1727,
+   "failed_support": 0.0,
+   "corrected_value": 0.0606,
+   "corrected_support": 0.16763,
+   "verdict": "primary cause"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "place",
+   "parameter": "release opening velocity",
+   "failed_value": 0.1465,
+   "failed_support": 0.00515,
+   "corrected_value": 0.082,
+   "corrected_support": 0.15359,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "place",
+   "parameter": "retract linear velocity",
+   "failed_value": 0.1571,
+   "failed_support": 0.0209,
+   "corrected_value": 0.0957,
+   "corrected_support": 0.10805,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube2 onto cube1 · attempt 1",
+   "action": "place",
+   "parameter": "transport linear velocity",
+   "failed_value": 0.0829,
+   "failed_support": 0.15001,
+   "corrected_value": 0.1049,
+   "corrected_support": 0.08178,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp linear velocity",
+   "failed_value": 0.27,
+   "failed_support": 0.0,
+   "corrected_value": 0.0891,
+   "corrected_support": 0.06424,
+   "verdict": "primary cause"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "pick up",
+   "parameter": "object friction",
+   "failed_value": 0.0403,
+   "failed_support": 0.0,
+   "corrected_value": 1.309,
+   "corrected_support": 0.00714,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp closing velocity",
+   "failed_value": 0.1845,
+   "failed_support": 0.01428,
+   "corrected_value": 0.1189,
+   "corrected_support": 0.09317,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "pick up",
+   "parameter": "lift linear velocity",
+   "failed_value": 0.1683,
+   "failed_support": 0.0634,
+   "corrected_value": 0.1417,
+   "corrected_support": 0.10969,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "pick up",
+   "parameter": "grasp stall min time",
+   "failed_value": 0.3358,
+   "failed_support": 0.03294,
+   "corrected_value": 0.4317,
+   "corrected_support": 0.03736,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "pick up",
+   "parameter": "pre approach linear velocity",
+   "failed_value": 0.1455,
+   "failed_support": 0.07549,
+   "corrected_value": 0.1469,
+   "corrected_support": 0.07549,
+   "verdict": "plausible"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "place",
+   "parameter": "placing linear velocity",
+   "failed_value": 0.1448,
+   "failed_support": 0.0,
+   "corrected_value": 0.0606,
+   "corrected_support": 0.16763,
+   "verdict": "primary cause"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "place",
+   "parameter": "release opening velocity",
+   "failed_value": 0.1802,
+   "failed_support": 0.0,
+   "corrected_value": 0.082,
+   "corrected_support": 0.15359,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "place",
+   "parameter": "transport linear velocity",
+   "failed_value": 0.1756,
+   "failed_support": 0.01271,
+   "corrected_value": 0.1049,
+   "corrected_support": 0.08178,
+   "verdict": "anomalous"
+  },
+  {
+   "attempt": "cube3 onto cube2 · attempt 1",
+   "action": "place",
+   "parameter": "retract linear velocity",
+   "failed_value": 0.1416,
+   "failed_support": 0.0227,
+   "corrected_value": 0.0957,
+   "corrected_support": 0.10805,
+   "verdict": "anomalous"
+  }
+ ]
+}

@@ -102,14 +102,64 @@ CD-NOD ([#1201](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1
 learns from data recorded under several regimes, with the regime as a context variable.
 Scored on the same nodes and pairs as PC on the pooled rows:
 
-| data | tiers | learner | adjacency F1 | SHD |
-|---|---|---|---|---|
-| categorical | no | CD-NOD | 0.94 | **7.2** |
-| categorical | no | PC on pooled rows | 0.94 | 7.7 |
-| categorical | yes | CD-NOD | 0.94 | **2.6** |
-| categorical | yes | PC on pooled rows | 0.94 | 2.8 |
-| noisy-or | no | CD-NOD | 0.96 | **4.1** |
-| noisy-or | no | PC on pooled rows | 0.96 | 4.2 |
+<div class="chart" data-chart="dots">
+<script type="application/json">
+{
+ "series": [
+  "CD-NOD",
+  "PC on the pooled rows"
+ ],
+ "x_title": "wrong edge marks (SHD, lower is better)",
+ "label_title": "Data, knowledge",
+ "digits": 2,
+ "tooltip_format": ".2f",
+ "step": 34,
+ "note": "Regime datasets, 6 and 10 nodes, all row counts; both scored on the same nodes and pairs (#1201). Adjacency F1 is 0.94–0.96 for both.",
+ "rows": [
+  {
+   "label": "categorical, no tiers",
+   "series": "CD-NOD",
+   "value": 7.15
+  },
+  {
+   "label": "categorical, no tiers",
+   "series": "PC on the pooled rows",
+   "value": 7.675
+  },
+  {
+   "label": "categorical, tiers",
+   "series": "CD-NOD",
+   "value": 2.641
+  },
+  {
+   "label": "categorical, tiers",
+   "series": "PC on the pooled rows",
+   "value": 2.8
+  },
+  {
+   "label": "noisy-or, no tiers",
+   "series": "CD-NOD",
+   "value": 4.075
+  },
+  {
+   "label": "noisy-or, no tiers",
+   "series": "PC on the pooled rows",
+   "value": 4.15
+  },
+  {
+   "label": "noisy-or, tiers",
+   "series": "CD-NOD",
+   "value": 1.4615
+  },
+  {
+   "label": "noisy-or, tiers",
+   "series": "PC on the pooled rows",
+   "value": 1.45
+  }
+ ]
+}
+</script>
+</div>
 
 With one or two changed mechanisms among 6–10, no paired difference is significant
 after Holm; CD-NOD's gain is the regime's own edges, which it finds.

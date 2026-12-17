@@ -392,3 +392,16 @@
     padding: 2.2rem 1.2rem 2rem;
   }
 }
+
+/* ---------- video grid ---------- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 0 1.2rem;
+}
+.video-grid figure {
+  margin: 0.6rem 0 1rem;
+}
+.video-grid figcaption {
+  text-align: left;
+}

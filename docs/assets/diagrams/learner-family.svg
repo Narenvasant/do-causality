@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 552" role="img" aria-label="The family of causal learners: what each one needs and what graph it returns">
+<defs>
+<marker id="family-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="family-wrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--series-2)"/></marker>
+<marker id="family-circle" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><circle cx="5" cy="5" r="3.4" class="node" style="stroke-width:1.6"/></marker>
+</defs>
+<rect class="box-accent" x="330" y="10" width="340" height="52" rx="26"/>
+<text x="500" y="42" text-anchor="middle" font-size="16" font-weight="800">Learn a causal graph from data</text>
+<path class="edge" d="M500 64 C 500 90, 170 80, 170 100" marker-end="url(#family-arrow)"/>
+<rect class="box" x="20" y="104" width="300" height="54" rx="12"/>
+<text x="170" y="128" text-anchor="middle" font-size="15.5" font-weight="800">Test independences</text>
+<text x="170" y="147" text-anchor="middle" font-size="12" font-weight="normal" class="muted">constraint-based</text>
+<path class="edge" d="M38 160 V 206 H 54" marker-end="url(#family-arrow)"/>
+<rect class="box" x="58" y="176" width="262" height="62" rx="10"/>
+<text x="72" y="200" text-anchor="start" font-size="15" font-weight="800">PC</text>
+<text x="72" y="222" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">G² · Fisher z · KCI · RCIT</text>
+<rect x="262" y="186" width="48" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="286" y="200" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG</text>
+<path class="edge" d="M38 160 V 280 H 54" marker-end="url(#family-arrow)"/>
+<rect class="box-accent" x="58" y="250" width="262" height="62" rx="10"/>
+<text x="72" y="274" text-anchor="start" font-size="15" font-weight="800">FCI</text>
+<text x="72" y="296" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">G² · Fisher z · RCIT</text>
+<rect x="276" y="260" width="34" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="293" y="274" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">PAG</text>
+<text x="310" y="298" text-anchor="end" font-size="10.5" font-weight="normal" class="accent-text">allows hidden causes</text>
+<path class="edge" d="M38 160 V 354 H 54" marker-end="url(#family-arrow)"/>
+<rect class="box" x="58" y="324" width="262" height="62" rx="10"/>
+<text x="72" y="348" text-anchor="start" font-size="15" font-weight="800">CD-NOD</text>
+<text x="72" y="370" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">G², several regimes</text>
+<rect x="197" y="334" width="113" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="254" y="348" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG + regime</text>
+<path class="edge" d="M500 64 C 500 90, 500 80, 500 100" marker-end="url(#family-arrow)"/>
+<rect class="box" x="350" y="104" width="300" height="54" rx="12"/>
+<text x="500" y="128" text-anchor="middle" font-size="15.5" font-weight="800">Search a score</text>
+<text x="500" y="147" text-anchor="middle" font-size="12" font-weight="normal" class="muted">score- and order-based</text>
+<path class="edge" d="M368 160 V 206 H 384" marker-end="url(#family-arrow)"/>
+<rect class="box" x="388" y="176" width="262" height="62" rx="10"/>
+<text x="402" y="200" text-anchor="start" font-size="15" font-weight="800">GES</text>
+<text x="402" y="222" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">BDeu · BIC</text>
+<rect x="592" y="186" width="48" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="616" y="200" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG</text>
+<path class="edge" d="M368 160 V 280 H 384" marker-end="url(#family-arrow)"/>
+<rect class="box" x="388" y="250" width="262" height="62" rx="10"/>
+<text x="402" y="274" text-anchor="start" font-size="15" font-weight="800">GRaSP</text>
+<text x="402" y="296" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">orders of the variables</text>
+<rect x="592" y="260" width="48" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="616" y="274" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG</text>
+<path class="edge" d="M368 160 V 354 H 384" marker-end="url(#family-arrow)"/>
+<rect class="box" x="388" y="324" width="262" height="62" rx="10"/>
+<text x="402" y="348" text-anchor="start" font-size="15" font-weight="800">BOSS</text>
+<text x="402" y="370" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">best order + backward phase</text>
+<rect x="592" y="334" width="48" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="616" y="348" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG</text>
+<path class="edge" d="M368 160 V 428 H 384" marker-end="url(#family-arrow)"/>
+<rect class="box" x="388" y="398" width="262" height="62" rx="10"/>
+<text x="402" y="422" text-anchor="start" font-size="15" font-weight="800">Exact search</text>
+<text x="402" y="444" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">best BIC by A* / DP</text>
+<rect x="592" y="408" width="48" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="616" y="422" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG</text>
+<path class="edge" d="M500 64 C 500 90, 830 80, 830 100" marker-end="url(#family-arrow)"/>
+<rect class="box" x="680" y="104" width="300" height="54" rx="12"/>
+<text x="830" y="128" text-anchor="middle" font-size="15.5" font-weight="800">Fit the functions</text>
+<text x="830" y="147" text-anchor="middle" font-size="12" font-weight="normal" class="muted">residual independence</text>
+<path class="edge" d="M698 160 V 206 H 714" marker-end="url(#family-arrow)"/>
+<rect class="box" x="718" y="176" width="262" height="62" rx="10"/>
+<text x="732" y="200" text-anchor="start" font-size="15" font-weight="800">DirectLiNGAM</text>
+<text x="732" y="222" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">linear, non-Gaussian</text>
+<rect x="936" y="186" width="34" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="953" y="200" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">DAG</text>
+<path class="edge" d="M698 160 V 280 H 714" marker-end="url(#family-arrow)"/>
+<rect class="box-accent" x="718" y="250" width="262" height="62" rx="10"/>
+<text x="732" y="274" text-anchor="start" font-size="15" font-weight="800">RCD</text>
+<text x="732" y="296" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">linear, non-Gaussian</text>
+<rect x="879" y="260" width="91" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="924" y="274" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">mixed graph</text>
+<text x="970" y="298" text-anchor="end" font-size="10.5" font-weight="normal" class="accent-text">allows hidden causes</text>
+<path class="edge" d="M698 160 V 354 H 714" marker-end="url(#family-arrow)"/>
+<rect class="box-accent" x="718" y="324" width="262" height="62" rx="10"/>
+<text x="732" y="348" text-anchor="start" font-size="15" font-weight="800">CAM-UV</text>
+<text x="732" y="370" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">nonlinear additive</text>
+<rect x="879" y="334" width="91" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="924" y="348" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">mixed graph</text>
+<text x="970" y="372" text-anchor="end" font-size="10.5" font-weight="normal" class="accent-text">allows hidden causes</text>
+<rect class="box-accent" x="20" y="486" width="960" height="56" rx="14"/>
+<text x="500" y="512" text-anchor="middle" font-size="14.5" font-weight="700">Every graph goes through the same identification step and the same causal circuit</text>
+<text x="500" y="531" text-anchor="middle" font-size="12" font-weight="normal" class="muted">valid adjustment set · a range of candidates · or a refusal with its reason</text>
+<path class="edge" d="M170 474 V 482" marker-end="url(#family-arrow)"/>
+<path class="edge" d="M500 474 V 482" marker-end="url(#family-arrow)"/>
+<path class="edge" d="M830 474 V 482" marker-end="url(#family-arrow)"/>
+</svg>

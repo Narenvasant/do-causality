@@ -42,6 +42,30 @@ and returns one of three results:
 
 </div>
 
+## One truth, seven kinds of graph
+
+Each learner answers in the kind of graph its assumptions allow. Here is one true graph,
+with a common cause H of W and V that nobody records, drawn the way each family of
+learners returns it. The same five variables, the same data; what differs is what each
+graph is able to say.
+
+<div class="diagram">
+--8<-- "assets/diagrams/graph-zoo.svg"
+</div>
+
+- **A learner that assumes no hidden cause** (PC, GES, GRaSP, BOSS, exact search, and
+  DirectLiNGAM) has no way to say "W and V share a cause", so it draws an arrow between
+  them, here V → W, which is false. An adjustment set read off that arrow can be wrong
+  without any warning.
+- **A learner that allows hidden causes** says so: the mixed graphs of RCD and CAM-UV
+  mark V ↔ W, as the MAG (their target) does, and FCI's PAG marks V o→ W, leaving open whether V causes W or only
+  shares a cause with it.
+- **A learner on several regimes** (CD-NOD) adds the regime as a node, R → Y, which points
+  at the mechanism that changed.
+
+The identification step reads every one of these graphs, so the same causal query works
+whichever learner drew it.
+
 ## Learning the graph
 
 [#860](https://github.com/cram2/cognitive_robot_abstract_machine/pull/860) learns the
@@ -75,19 +99,166 @@ graphs with more than 12 undirected edges were refused (sachs's true graph has 1
 only 336 member graphs, now listed in 0.1 s), and PC learned poor graphs where GES found
 the true one.
 
-| network | examples | wrong edges, PC → GES | error before → after | PC + IDA | GES + IDA |
-|---|---|---|---|---|---|
-| Asia | 2,000 | 4.6 → 0.8 | 0.0255 → **0.0191** | 0.0349 | 0.0194 |
-| Asia | 10,000 | 4.7 → 0.5 | 0.0191 → **0.0115** | 0.0283 | 0.0119 |
-| Sachs | 2,000 | 13.3 → 1.1 | 0.0631 → **0.0456** | 0.0774 | 0.0516 |
-| Sachs | 10,000 | 9.8 → 0.0 | 0.0598 → **0.0421** | 0.0617 | 0.0476 |
-| Child | 2,000 | 11.8 → 4.2 | 0.0231 → **0.0220** | 0.0247 | 0.0238 |
-| Child | 10,000 | 11.4 → 0.0 | 0.0182 → **0.0139** | 0.0162 | 0.0154 |
+<div class="chart" data-chart="dots">
+<script type="application/json">
+{
+ "series": [
+  "learned graph + adjustment + circuit",
+  "PC + IDA",
+  "GES + IDA"
+ ],
+ "x_title": "error of P(y | do(x)), mean absolute",
+ "label_title": "Network, examples",
+ "zero": false,
+ "note": "bnlearn networks, 90 runs per version, same samples and questions; means as reported in #918.",
+ "rows": [
+  {
+   "label": "Asia, 500",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0417
+  },
+  {
+   "label": "Asia, 500",
+   "series": "PC + IDA",
+   "value": 0.0661
+  },
+  {
+   "label": "Asia, 500",
+   "series": "GES + IDA",
+   "value": 0.0467
+  },
+  {
+   "label": "Asia, 2,000",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0191
+  },
+  {
+   "label": "Asia, 2,000",
+   "series": "PC + IDA",
+   "value": 0.0349
+  },
+  {
+   "label": "Asia, 2,000",
+   "series": "GES + IDA",
+   "value": 0.0194
+  },
+  {
+   "label": "Asia, 10,000",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0115
+  },
+  {
+   "label": "Asia, 10,000",
+   "series": "PC + IDA",
+   "value": 0.0283
+  },
+  {
+   "label": "Asia, 10,000",
+   "series": "GES + IDA",
+   "value": 0.0119
+  },
+  {
+   "label": "Sachs, 500",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0581
+  },
+  {
+   "label": "Sachs, 500",
+   "series": "PC + IDA",
+   "value": 0.0877
+  },
+  {
+   "label": "Sachs, 500",
+   "series": "GES + IDA",
+   "value": 0.0742
+  },
+  {
+   "label": "Sachs, 2,000",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0456
+  },
+  {
+   "label": "Sachs, 2,000",
+   "series": "PC + IDA",
+   "value": 0.0774
+  },
+  {
+   "label": "Sachs, 2,000",
+   "series": "GES + IDA",
+   "value": 0.0516
+  },
+  {
+   "label": "Sachs, 10,000",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0421
+  },
+  {
+   "label": "Sachs, 10,000",
+   "series": "PC + IDA",
+   "value": 0.0617
+  },
+  {
+   "label": "Sachs, 10,000",
+   "series": "GES + IDA",
+   "value": 0.0476
+  },
+  {
+   "label": "Child, 500",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0394
+  },
+  {
+   "label": "Child, 500",
+   "series": "PC + IDA",
+   "value": 0.0485
+  },
+  {
+   "label": "Child, 500",
+   "series": "GES + IDA",
+   "value": 0.0406
+  },
+  {
+   "label": "Child, 2,000",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.022
+  },
+  {
+   "label": "Child, 2,000",
+   "series": "PC + IDA",
+   "value": 0.0247
+  },
+  {
+   "label": "Child, 2,000",
+   "series": "GES + IDA",
+   "value": 0.0238
+  },
+  {
+   "label": "Child, 10,000",
+   "series": "learned graph + adjustment + circuit",
+   "value": 0.0139
+  },
+  {
+   "label": "Child, 10,000",
+   "series": "PC + IDA",
+   "value": 0.0162
+  },
+  {
+   "label": "Child, 10,000",
+   "series": "GES + IDA",
+   "value": 0.0154
+  }
+ ]
+}
+</script>
+</div>
 
-Error is the mean absolute error of \(P(y \mid do(x))\) against the truth, 90 runs per
-version. **Lower than PC + IDA in all 9 settings, and lower than GES + IDA in 8 of 9**
-(asia at 500 examples is the exception). On the 1,913 questions answered before, every
-answer stayed identical.
+Wrong edges, PC → GES, at 10,000 examples: asia 4.7 → 0.5, sachs 9.8 → 0.0, child 11.4 → 0.0.
+
+In these means the learned graph, the adjustment set and the circuit together have the
+lowest error in every setting. Compared on exactly the same questions they are **lower
+than PC + IDA in all 9 settings and lower than GES + IDA in 8 of 9** (asia at 500
+examples: 0.0417 against 0.0404). On the 1,913 questions answered before, every answer
+stayed identical.
 
 ## Hidden common causes
 

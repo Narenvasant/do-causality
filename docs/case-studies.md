@@ -80,12 +80,84 @@ the same fitted relational circuit: with the **declared** adjustment set, the
 interventional probability
 ([#878](https://github.com/cram2/cognitive_robot_abstract_machine/pull/878)):
 
-| domain | examples | declared | learned | none |
-|---|---|---|---|---|
-| clutter picking | 400 | 0.090 | 0.087 | 0.085 |
-| clutter picking | 1,000 | 0.070 | 0.071 | 0.080 |
-| cluttered scenes | 400 | 0.078 | 0.079 | 0.081 |
-| cluttered scenes | 1,000 | 0.068 | 0.073 | 0.077 |
+<div class="chart" data-chart="dots">
+<script type="application/json">
+{
+ "series": [
+  "declared set",
+  "learned set",
+  "no adjustment"
+ ],
+ "x_title": "error against the true interventional probability",
+ "label_title": "Domain, examples",
+ "zero": false,
+ "step": 34,
+ "note": "Mean absolute error, 3 samples each, on the same fitted relational circuit (#878).",
+ "rows": [
+  {
+   "label": "clutter picking, 400",
+   "series": "declared set",
+   "value": 0.09
+  },
+  {
+   "label": "clutter picking, 400",
+   "series": "learned set",
+   "value": 0.087
+  },
+  {
+   "label": "clutter picking, 400",
+   "series": "no adjustment",
+   "value": 0.085
+  },
+  {
+   "label": "clutter picking, 1,000",
+   "series": "declared set",
+   "value": 0.07
+  },
+  {
+   "label": "clutter picking, 1,000",
+   "series": "learned set",
+   "value": 0.071
+  },
+  {
+   "label": "clutter picking, 1,000",
+   "series": "no adjustment",
+   "value": 0.08
+  },
+  {
+   "label": "cluttered scenes, 400",
+   "series": "declared set",
+   "value": 0.078
+  },
+  {
+   "label": "cluttered scenes, 400",
+   "series": "learned set",
+   "value": 0.079
+  },
+  {
+   "label": "cluttered scenes, 400",
+   "series": "no adjustment",
+   "value": 0.081
+  },
+  {
+   "label": "cluttered scenes, 1,000",
+   "series": "declared set",
+   "value": 0.068
+  },
+  {
+   "label": "cluttered scenes, 1,000",
+   "series": "learned set",
+   "value": 0.073
+  },
+  {
+   "label": "cluttered scenes, 1,000",
+   "series": "no adjustment",
+   "value": 0.077
+  }
+ ]
+}
+</script>
+</div>
 
 - Where the graph is learned well, **the learned set matches a correct declaration**.
 - Where a declaration is unnecessary or only a proxy, **the learned set is better**

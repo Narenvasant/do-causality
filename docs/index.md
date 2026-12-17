@@ -85,8 +85,8 @@ abstract machine:
 
     ---
 
-    Plans that fail are traced back to the step that caused it: a grasp that did not
-    hold, a joint wound up to its limit, a base parked too far away.
+    A Panda that finds why a cube slipped and stacks it on the retry, an HSR pouring
+    water and beer, and plans traced back to the step that made them fail.
 
     [:octicons-arrow-right-24: Robots](robots.md)
 
@@ -136,7 +136,28 @@ abstract machine:
 
 ## See it run
 
+<div class="video-grid" markdown>
+
+<figure markdown>
+<div class="video"><video controls preload="metadata" playsinline poster="assets/videos/panda_updated_iteration.jpg"><source src="assets/videos/panda_updated_iteration.mp4" type="video/mp4"></video></div>
+<figcaption><strong>Panda, stacking a tower.</strong> A cube slips; the causal circuit fitted on the successful attempts names the parameter to blame and its corrected value; the retry stacks.</figcaption>
+</figure>
+
+<figure markdown>
+<div class="video"><video controls preload="metadata" playsinline poster="assets/videos/pour_beer_stop_at_rim.jpg"><source src="assets/videos/pour_beer_stop_at_rim.mp4" type="video/mp4"></video></div>
+<figcaption><strong>HSR, pouring a Weißbier.</strong> A CRAM pour plan in MuJoCo, beer and foam as Isaac Sim fluids; the robot stops before the head spills.</figcaption>
+</figure>
+
 <figure markdown>
 <div class="video"><video controls preload="metadata" playsinline poster="assets/videos/tracy_causal_diagnosis.jpg"><source src="assets/videos/tracy_causal_diagnosis.mp4" type="video/mp4"></video></div>
-<figcaption>Tracy picks cartons from clutter in MuJoCo. While it works, the causal answers tab explains in plain words what the recorded picks say causes a lift; when a pick fails, the diagnosis tab reasons step by step about what would have changed the outcome.</figcaption>
+<figcaption><strong>Tracy, picking from clutter.</strong> Causal answers from 300 recorded picks, live while it works, and a step-by-step diagnosis when a pick fails.</figcaption>
 </figure>
+
+<figure markdown>
+<div class="video"><video controls preload="metadata" playsinline poster="assets/videos/pour_wet_cup_slips.jpg"><source src="assets/videos/pour_wet_cup_slips.mp4" type="video/mp4"></video></div>
+<figcaption><strong>HSR, a wet cup.</strong> The cup slips out mid-pour; the diagnosis names the grasp step and every declared cause with its value.</figcaption>
+</figure>
+
+</div>
+
+[More robots: stacking, pouring, picking and grasping](robots.md){ .md-button }

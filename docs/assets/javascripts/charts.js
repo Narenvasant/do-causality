@@ -8,7 +8,7 @@
   const siteRoot = scriptSource
     ? scriptSource.replace(/assets\/javascripts\/charts\.js.*$/, "")
     : "/";
-  let dataPromise = null;
+  const dataPromises = {};
 
   const MECHANISMS = [
     "noisy-or",
@@ -107,6 +107,7 @@
         orient: "top",
         direction: "horizontal",
         symbolStrokeWidth: 2,
+        labelLimit: 320,
       },
       header: { labelColor: theme.ink1, titleColor: theme.ink2, labelFontSize: 12, labelFontWeight: 600 },
       title: { color: theme.ink1, fontSize: 13, fontWeight: 700, anchor: "start" },
@@ -574,7 +575,193 @@
     };
   }
 
-  const BUILDERS = { matrix, curves, outcomes, networks, speed, tiers, errors, inline };
+  function diagnosis(data, element, theme) {
+    const attempts = [...new Set(data.diagnoses.map((row) => row.attempt))];
+    const order = [
+      "pre approach linear velocity",
+      "grasp linear velocity",
+      "grasp closing velocity",
+      "grasp stall min time",
+      "lift linear velocity",
+      "object friction",
+      "transport linear velocity",
+      "placing linear velocity",
+      "release opening velocity",
+      "retract linear velocity",
+    ];
+    const rows = data.diagnoses.flatMap((row) => [
+      { ...row, which: "value of the failed attempt", support: row.failed_support, value: row.failed_value },
+      { ...row, which: "corrected value", support: row.corrected_support, value: row.corrected_value },
+    ]);
+    const kinds = ["value of the failed attempt", "corrected value"];
+    return {
+      spec: {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        data: { values: rows },
+        facet: { column: { field: "attempt", type: "nominal", sort: attempts, title: null, header: { labelExpr: "split(datum.label, ' · ')" } } },
+        spacing: 10,
+        spec: {
+          width: 175,
+          height: { step: 22 },
+          encoding: {
+            y: {
+              field: "parameter",
+              type: "nominal",
+              sort: order,
+              title: null,
+              axis: { domain: false, ticks: false, labelColor: theme.ink1, labelLimit: 190 },
+            },
+          },
+          layer: [
+            {
+              mark: { type: "rule", strokeWidth: 2, color: theme.neutral },
+              encoding: { x: { aggregate: "min", field: "support", type: "quantitative" }, x2: { aggregate: "max", field: "support" } },
+            },
+            {
+              mark: { type: "point", filled: true, size: 90, stroke: theme.surface, strokeWidth: 1.5 },
+              encoding: {
+                x: { field: "support", type: "quantitative", title: "support by the successful attempts", axis: { grid: true, tickCount: 4 } },
+                color: { field: "which", type: "nominal", title: null, sort: kinds, scale: { domain: kinds, range: [theme.series[1], theme.series[0]] }, legend: { orient: "top", direction: "horizontal" } },
+                shape: { field: "which", type: "nominal", title: null, sort: kinds, scale: { domain: kinds, range: ["square", "circle"] } },
+                tooltip: [
+                  { field: "attempt", title: "Attempt" },
+                  { field: "action", title: "Action" },
+                  { field: "parameter", title: "Parameter" },
+                  { field: "verdict", title: "Verdict" },
+                  { field: "failed_value", title: "Failed value" },
+                  { field: "corrected_value", title: "Corrected value" },
+                  { field: "failed_support", title: "Support, failed", format: ".3f" },
+                  { field: "corrected_support", title: "Support, corrected", format: ".3f" },
+                ],
+              },
+            },
+            {
+              transform: [{ filter: "datum.verdict === 'primary cause' && datum.which === 'corrected value'" }],
+              mark: { type: "text", align: "left", dx: 8, fontSize: 10.5, fontWeight: 700, text: "primary cause" },
+              encoding: { x: { field: "support", type: "quantitative" }, color: { value: theme.ink1 } },
+            },
+          ],
+        },
+        config: config(theme),
+      },
+      table: {
+        columns: ["Attempt", "Parameter", "Verdict", "Failed value", "Support", "Corrected value", "Support"],
+        rows: data.diagnoses.map((row) => [row.attempt, row.parameter, row.verdict, row.failed_value, format(row.failed_support, 3), row.corrected_value, format(row.corrected_support, 3)]),
+      },
+      note: "Tower 1 of the Panda demo. Orange squares: each failed attempt's parameter values; blue dots: the corrected values the diagnosis proposes; both scored by how well the successful attempts support them.",
+    };
+  }
+
+  function dots(data, element, theme) {
+    const settings = JSON.parse(element.querySelector("script[type='application/json']").textContent);
+    const series = settings.series;
+    const labels = [...new Set(settings.rows.map((row) => row.label))];
+    const range = settings.highlight ? [theme.series[0], theme.neutral] : theme.series.slice(0, series.length);
+    const shapes = ["circle", "diamond", "square", "triangle-up"].slice(0, series.length);
+    const x = {
+      field: "value",
+      type: "quantitative",
+      title: settings.x_title,
+      axis: { grid: true, ...(settings.x_format ? { format: settings.x_format } : {}) },
+      scale: settings.log ? { type: "log" } : { zero: settings.zero !== false },
+    };
+    return {
+      spec: {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        width: "container",
+        height: { step: settings.step || 26 },
+        data: { values: settings.rows },
+        encoding: {
+          y: { field: "label", type: "nominal", sort: labels, title: null, axis: { domain: false, ticks: false, labelColor: theme.ink1, grid: true, labelLimit: 220 } },
+        },
+        layer: [
+          {
+            mark: { type: "rule", strokeWidth: 1.5, color: theme.grid },
+            encoding: { x: { aggregate: "min", field: "value", type: "quantitative", scale: x.scale }, x2: { aggregate: "max", field: "value" } },
+          },
+          {
+            mark: { type: "point", filled: true, size: 95, stroke: theme.surface, strokeWidth: 1.5, opacity: 1 },
+            encoding: {
+              x,
+              color: { field: "series", type: "nominal", title: null, sort: series, scale: { domain: series, range } },
+              shape: { field: "series", type: "nominal", title: null, sort: series, scale: { domain: series, range: shapes } },
+              tooltip: [
+                { field: "label", title: settings.label_title || "Setting" },
+                { field: "series", title: "Answer" },
+                { field: "value", title: settings.x_title, format: settings.tooltip_format || ".3f" },
+              ],
+            },
+          },
+        ],
+        config: config(theme),
+      },
+      table: {
+        columns: [settings.label_title || "Setting", ...series],
+        rows: labels.map((label) => [label, ...series.map((name) => {
+          const hit = settings.rows.find((row) => row.label === label && row.series === name);
+          return hit ? format(hit.value, settings.digits ?? 3) : "–";
+        })]),
+      },
+      note: settings.note,
+    };
+  }
+
+  function statusgrid(data, element, theme) {
+    const settings = JSON.parse(element.querySelector("script[type='application/json']").textContent);
+    const status = {
+      "held": { fill: "#0aac23", ink: "#ffffff", symbol: "✓" },
+      "slipped out": { fill: "#f18a59", ink: "#0b0b0b", symbol: "↓" },
+      "never held": { fill: "#dc3c3d", ink: "#ffffff", symbol: "✗" },
+    };
+    const rows = settings.rows.flatMap((row) =>
+      row.cells.map((cell, index) => ({ row: row.row, column: settings.columns[index], outcome: cell, label: `${status[cell].symbol} ${cell}` }))
+    );
+    const outcomes = Object.keys(status);
+    return {
+      spec: {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+        width: "container",
+        height: { step: 34 },
+        data: { values: rows },
+        encoding: {
+          x: { field: "column", type: "nominal", sort: settings.columns, title: null, axis: { orient: "top", labelAngle: 0, domain: false, ticks: false, labelColor: theme.ink1 } },
+          y: { field: "row", type: "nominal", sort: settings.rows.map((row) => row.row), title: null, axis: { domain: false, ticks: false, labelColor: theme.ink1 } },
+          tooltip: [
+            { field: "row", title: "Object" },
+            { field: "column", title: "Setting" },
+            { field: "outcome", title: "Outcome" },
+          ],
+        },
+        layer: [
+          {
+            mark: { type: "rect", cornerRadius: 4, stroke: theme.surface, strokeWidth: 3 },
+            encoding: {
+              color: {
+                field: "outcome",
+                type: "nominal",
+                title: null,
+                sort: outcomes,
+                scale: { domain: outcomes, range: outcomes.map((name) => status[name].fill) },
+                legend: { orient: "bottom", labelExpr: "datum.label === 'held' ? '✓ held' : datum.label === 'slipped out' ? '↓ slipped out' : '✗ never held'" },
+              },
+            },
+          },
+          {
+            mark: { type: "text", fontSize: 11.5, fontWeight: 700 },
+            encoding: {
+              text: { field: "label" },
+              color: { field: "outcome", type: "nominal", scale: { domain: outcomes, range: outcomes.map((name) => status[name].ink) }, legend: null },
+            },
+          },
+        ],
+        config: config(theme),
+      },
+      table: { columns: ["Object", ...settings.columns], rows: settings.rows.map((row) => [row.row, ...row.cells]) },
+      note: settings.note,
+    };
+  }
+
+  const BUILDERS = { matrix, curves, outcomes, networks, speed, tiers, errors, inline, diagnosis, dots, statusgrid };
 
   /* ---------- rendering ---------- */
 
@@ -606,11 +793,12 @@
   async function renderAll() {
     const charts = document.querySelectorAll(".chart[data-chart]");
     if (!charts.length || typeof vegaEmbed === "undefined") return;
-    dataPromise = dataPromise || fetch(`${siteRoot}assets/data/benchmark.json`).then((response) => response.json());
-    const data = await dataPromise;
     const theme = tokens();
     for (const element of charts) {
       controlsFor(element);
+      const source = element.dataset.source || "benchmark";
+      dataPromises[source] = dataPromises[source] || fetch(`${siteRoot}assets/data/${source}.json`).then((response) => response.json());
+      const data = await dataPromises[source];
       const built = BUILDERS[element.dataset.chart](data, element, theme);
       let target = element.querySelector(".chart-canvas");
       if (!target) {
