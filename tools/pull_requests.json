@@ -266,6 +266,11 @@
       "number": 1261,
       "phase": "benchmark",
       "text": "DGES and a benchmark on data where some variables are exact functions of others."
+    },
+    {
+      "number": 1265,
+      "phase": "benchmark",
+      "text": "Sparse mechanism shift: keep the graphs whose mechanisms change least often between regimes."
     }
   ],
   "in_review": []

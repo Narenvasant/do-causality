@@ -1,7 +1,7 @@
 # Robustness results
 
 <p class="lead">How well does each learner do on each kind of data, with and without
-hidden causes? Every chart below is drawn from the same 37,510 runs; hover any mark for
+hidden causes? Every chart below is drawn from the same 37,670 runs; hover any mark for
 its numbers, or open "Show the numbers" under a chart for the table.</p>
 
 ## The robustness matrix
@@ -104,14 +104,19 @@ time.
 
 ## Data from several regimes
 
+Two learners take the regime a row was recorded in as a context variable.
 CD-NOD ([#1201](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1201))
-learns from data recorded under several regimes, with the regime as a context variable.
-Scored on the same nodes and pairs as PC on the pooled rows:
+marks the variables whose mechanism changes with edges from the regime. Sparse
+mechanism shift ([#1265](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1265))
+keeps, of the equivalence class of the pooled rows, the graphs whose mechanisms change
+least often between two regimes. Scored on the same nodes and pairs as PC on the pooled
+rows:
 
 <div class="chart" data-chart="dots">
 <script type="application/json">
 {
  "series": [
+  "Sparse mechanism shift",
   "CD-NOD",
   "PC on the pooled rows"
  ],
@@ -119,9 +124,15 @@ Scored on the same nodes and pairs as PC on the pooled rows:
  "label_title": "Data, knowledge",
  "digits": 2,
  "tooltip_format": ".2f",
+ "offset": true,
  "step": 34,
- "note": "Regime datasets, 6 and 10 nodes, all row counts; both scored on the same nodes and pairs (#1201). Adjacency F1 is 0.94–0.96 for both.",
+ "note": "Regime datasets, 6 and 10 nodes, all row counts; all three scored on the same nodes and pairs (#1201, #1265), over their finished runs. Adjacency F1 is 0.94–0.96 for each.",
  "rows": [
+  {
+   "label": "categorical, no tiers",
+   "series": "Sparse mechanism shift",
+   "value": 6.487
+  },
   {
    "label": "categorical, no tiers",
    "series": "CD-NOD",
@@ -131,6 +142,11 @@ Scored on the same nodes and pairs as PC on the pooled rows:
    "label": "categorical, no tiers",
    "series": "PC on the pooled rows",
    "value": 7.675
+  },
+  {
+   "label": "categorical, tiers",
+   "series": "Sparse mechanism shift",
+   "value": 2.55
   },
   {
    "label": "categorical, tiers",
@@ -144,6 +160,11 @@ Scored on the same nodes and pairs as PC on the pooled rows:
   },
   {
    "label": "noisy-or, no tiers",
+   "series": "Sparse mechanism shift",
+   "value": 3.909
+  },
+  {
+   "label": "noisy-or, no tiers",
    "series": "CD-NOD",
    "value": 4.075
   },
@@ -154,8 +175,13 @@ Scored on the same nodes and pairs as PC on the pooled rows:
   },
   {
    "label": "noisy-or, tiers",
+   "series": "Sparse mechanism shift",
+   "value": 1.538
+  },
+  {
+   "label": "noisy-or, tiers",
    "series": "CD-NOD",
-   "value": 1.4615
+   "value": 1.462
   },
   {
    "label": "noisy-or, tiers",
@@ -167,8 +193,15 @@ Scored on the same nodes and pairs as PC on the pooled rows:
 </script>
 </div>
 
-With one or two changed mechanisms among 6–10, no paired difference is significant
-after Holm; CD-NOD's gain is the regime's own edges, which it finds.
+- **Sparse mechanism shift orients the most edges.** Without tiers its arrowhead F1 is
+  0.057 above PC's on the pooled rows (Holm p < 0.0001) and 0.040 above CD-NOD's
+  (p = 0.035), and it gives a valid adjustment set for 10 points more of the
+  cause–effect pairs than PC, though 3.5 points more invalid ones too.
+- **It refuses 10 of the 80 datasets without tiers**, where the graph PC finds in the
+  pooled rows stands for no directed acyclic graph.
+- **CD-NOD is level with PC on the pooled rows**: with one or two changed mechanisms
+  among 6–10, no paired difference is significant after Holm; its gain is the
+  regime's own edges, which it finds.
 
 ## Data with exact relations
 

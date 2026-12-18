@@ -1,6 +1,6 @@
 # Timeline
 
-<p class="lead">Every piece of this work went into <a href="https://github.com/cram2/cognitive_robot_abstract_machine">CRAM</a> as a reviewed pull request: <strong>48 merged</strong>, about <strong>48,000 lines</strong> added. Each one is linked, so every claim on this site can be checked at its source.</p>
+<p class="lead">Every piece of this work went into <a href="https://github.com/cram2/cognitive_robot_abstract_machine">CRAM</a> as a reviewed pull request: <strong>49 merged</strong>, about <strong>49,000 lines</strong> added. Each one is linked, so every claim on this site can be checked at its source.</p>
 
 ## Causal circuits
 
@@ -274,5 +274,10 @@
 <div class="date">18 Dec 2026 · #1261 · +768 lines</div>
 <div class="title"><a href="https://github.com/cram2/cognitive_robot_abstract_machine/pull/1261">Benchmark learners on data with deterministic relations, and add DGES</a></div>
 <div>DGES and a benchmark on data where some variables are exact functions of others.</div>
+</div>
+<div class="event">
+<div class="date">18 Dec 2026 · #1265 · +427 lines</div>
+<div class="title"><a href="https://github.com/cram2/cognitive_robot_abstract_machine/pull/1265">Narrow the pooled equivalence class to the graphs of fewest mechanism shifts</a></div>
+<div>Sparse mechanism shift: keep the graphs whose mechanisms change least often between regimes.</div>
 </div>
 </div>

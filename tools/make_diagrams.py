@@ -162,6 +162,7 @@ def learner_family() -> str:
             ("PC", "G² · Fisher z · KCI · RCIT", "CPDAG", False),
             ("FCI", "G² · Fisher z · RCIT", "PAG", True),
             ("CD-NOD", "G², several regimes", "CPDAG + regime", False),
+            ("Sparse mech. shift", "G², fewest changes between regimes", "CPDAG", False),
         ]),
         ("Search a score", "score- and order-based", 350, [
             ("GES", "BDeu · BIC · generalized score", "CPDAG", False),

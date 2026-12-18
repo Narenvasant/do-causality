@@ -88,7 +88,7 @@ delete real edges.
   fails, the learner adds the missing instance-to-part edges
   ([#906](https://github.com/cram2/cognitive_robot_abstract_machine/pull/906)).
 
-Since then, eleven learning algorithms in twenty-one setups have joined the first, each in its
+Since then, twelve learning algorithms in twenty-two setups have joined the first, each in its
 own pull request with full benchmark results. See [Learners](learners.md).
 
 ## Large equivalence classes, real networks

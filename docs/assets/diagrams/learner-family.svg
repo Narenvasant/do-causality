@@ -29,6 +29,12 @@
 <text x="72" y="370" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">G², several regimes</text>
 <rect x="197" y="334" width="113" height="20" rx="10" style="fill:var(--series-1)"/>
 <text x="254" y="348" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG + regime</text>
+<path class="edge" d="M38 160 V 428 H 54" marker-end="url(#family-arrow)"/>
+<rect class="box" x="58" y="398" width="262" height="62" rx="10"/>
+<text x="72" y="422" text-anchor="start" font-size="15" font-weight="800">Sparse mech. shift</text>
+<text x="72" y="444" text-anchor="start" font-size="11.5" font-weight="normal" class="muted">G², fewest changes between regimes</text>
+<rect x="262" y="408" width="48" height="20" rx="10" style="fill:var(--series-1)"/>
+<text x="286" y="422" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">CPDAG</text>
 <path class="edge" d="M500 64 C 500 90, 500 80, 500 100" marker-end="url(#family-arrow)"/>
 <rect class="box" x="350" y="104" width="300" height="54" rx="12"/>
 <text x="500" y="128" text-anchor="middle" font-size="15.5" font-weight="800">Search a score</text>

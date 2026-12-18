@@ -74,6 +74,7 @@ SOURCES = [
 ]
 
 REGIMES = Learner("CHANGING_DISTRIBUTION_G_SQUARED", "CD-NOD", "regimes", 1201, "sldb_cdnod_v2", "levels", False)
+MECHANISM_SHIFT = Learner("SPARSE_MECHANISM_SHIFT_G_SQUARED", "Sparse mechanism shift", "regimes", 1265, "sldb_ext_mechanism_v2", "levels", False)
 
 DETERMINISTIC = [
     Learner("DETERMINISM_AWARE_GREEDY_EQUIVALENCE_SEARCH", "DGES", "score", 1261, "sldb_ext_deterministic", "numbers", False),
@@ -211,7 +212,7 @@ def main() -> None:
         run["hidden_group"] = hidden_group(run)
     random = [run for run in runs if run["network"] is None]
     networks = [run for run in runs if run["network"] is not None]
-    regimes = runs_of(REGIMES)
+    regimes = runs_of(REGIMES) + runs_of(MECHANISM_SHIFT)
     deterministic = [run for learner in DETERMINISTIC for run in runs_of(learner)]
 
     learners = [
@@ -222,7 +223,7 @@ def main() -> None:
             "columns": learner.columns,
             "hidden_causes": learner.hidden_causes,
         }
-        for learner in SOURCES + [REGIMES, DETERMINISTIC[0]]
+        for learner in SOURCES + [REGIMES, MECHANISM_SHIFT, DETERMINISTIC[0]]
     ]
     counted = runs + regimes + deterministic
     totals = {

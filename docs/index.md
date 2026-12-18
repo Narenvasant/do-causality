@@ -20,9 +20,9 @@ a benchmark that checks every step against the truth.
 </div>
 
 <div class="stats">
-  <div class="stat"><span class="value">48</span><span class="label">reviewed pull requests merged into CRAM</span></div>
-  <div class="stat"><span class="value">37,510</span><span class="label">benchmark runs with known truth</span></div>
-  <div class="stat"><span class="value">27</span><span class="label">learner setups compared on the same datasets</span></div>
+  <div class="stat"><span class="value">49</span><span class="label">reviewed pull requests merged into CRAM</span></div>
+  <div class="stat"><span class="value">37,670</span><span class="label">benchmark runs with known truth</span></div>
+  <div class="stat"><span class="value">28</span><span class="label">learner setups compared on the same datasets</span></div>
   <div class="stat"><span class="value">0</span><span class="label">runs dropped: every refusal and timeout is counted</span></div>
   <div class="stat"><span class="value">exact</span><span class="label">P(y | do(x)) from one pass through a circuit</span></div>
 </div>
@@ -88,7 +88,7 @@ abstract machine:
 
     ---
 
-    11 learning algorithms in 21 setups, against 6 reference implementations, on
+    12 learning algorithms in 22 setups, against 6 reference implementations, on
     random graphs and real networks. The same datasets for every learner, every run counted.
 
     [:octicons-arrow-right-24: Results](results.md)

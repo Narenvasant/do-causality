@@ -45,8 +45,8 @@ same ones, and scores the graph, the adjustment sets and the final numbers.</p>
 
     ---
 
-    For CD-NOD, datasets recorded under several regimes, where one or two mechanisms
-    change between them.
+    For CD-NOD and sparse mechanism shift, datasets recorded under several regimes,
+    where one or two mechanisms change between them.
 
 -   __Exact relations__
 
@@ -83,7 +83,7 @@ so a learner cannot win by reading the order off the scale.
   (Demšar, 2006), Holm-corrected over all tests of a table.
 - **Nothing dropped.** Each run is its own process with a time and memory limit. A run
   that refuses (say, its graph breaks the tiers) is counted as refused, a run that hits
-  the limit as timed out, and a crash as failed. Of 37,510 runs, 32,754 finished, 4,070
+  the limit as timed out, and a crash as failed. Of 37,670 runs, 32,903 finished, 4,081
   were refused, 472 timed out and 214 failed, all of them PC with Fisher's z on
   [data with exact relations](results.md#data-with-exact-relations).
 - **Assumptions recorded.** Every row records whether the learner's assumptions hold for

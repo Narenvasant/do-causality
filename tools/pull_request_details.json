@@ -382,5 +382,13 @@
   "mergedAt": "2026-12-18T07:57:10Z",
   "state": "MERGED",
   "title": "Benchmark learners on data with deterministic relations, and add DGES"
+ },
+ "1265": {
+  "additions": 427,
+  "changedFiles": 10,
+  "deletions": 27,
+  "mergedAt": "2026-12-18T12:40:10Z",
+  "state": "MERGED",
+  "title": "Narrow the pooled equivalence class to the graphs of fewest mechanism shifts"
  }
 }

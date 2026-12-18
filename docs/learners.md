@@ -6,7 +6,7 @@ hide:
 # Learners
 
 <p class="lead">No causal learner is right for every dataset: each rests on assumptions
-about the data. CRAM now has eleven learning algorithms in twenty-one setups, every one
+about the data. CRAM now has twelve learning algorithms in twenty-two setups, every one
 benchmarked on the same datasets, so the choice can follow the evidence.</p>
 
 ## Which learner for which data
@@ -40,6 +40,7 @@ In detail:
 | **Exact search** | BIC, best graph found exactly (A\* or dynamic programming) | linear Gaussian, no hidden cause; up to ~15 variables | equivalence class | [#1189](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1189) |
 | **DGES** | BIC with a small constant added to each leftover variance | linear, no hidden cause; some variables may be exact functions of others | equivalence class | [#1261](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1261) |
 | **CD-NOD** | independence tests plus the regime as a context variable | data from several regimes | equivalence class with the regime's edges | [#1201](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1201) |
+| **Sparse mechanism shift** | independence tests on the pooled rows, then the graphs whose mechanisms change least often between regimes | data from several regimes, few changed mechanisms | equivalence class narrowed by the changes | [#1265](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1265) |
 | **DirectLiNGAM** | independence of regression residuals | linear, non-Gaussian noise, no hidden cause | one fully directed graph | [#1213](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1213) |
 | **RCD** | residual independence, repeated | linear, non-Gaussian; hidden common causes allowed | mixed graph with bidirected edges | [#1232](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1232) |
 | **CAM-UV** | additive spline regressions and kernel independence tests | nonlinear additive; hidden variables allowed | mixed graph with bidirected edges | [#1244](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1244) |
@@ -139,6 +140,14 @@ score-based search whose graph breaks the given tiers is refused rather than tru
     Greedy equivalence search for data where some variables are exact functions of others.
     It is no better than plain GES there, while PC with Fisher's z fails on up to two thirds
     of such linear datasets. See [exact relations](results.md#data-with-exact-relations).
+
+-   __Sparse mechanism shift__ · [#1265](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1265)
+
+    ---
+
+    For data from several regimes: of the graphs that fit the pooled rows, it keeps those
+    whose mechanisms change least often between regimes. It orients more edges than PC on
+    the pooled rows and CD-NOD. See [regimes](results.md#data-from-several-regimes).
 
 -   __FCI__ · [#1138](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1138)
 
