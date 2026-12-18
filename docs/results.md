@@ -1,7 +1,7 @@
 # Robustness results
 
 <p class="lead">How well does each learner do on each kind of data, with and without
-hidden causes? Every chart below is drawn from the same 34,270 runs; hover any mark for
+hidden causes? Every chart below is drawn from the same 37,510 runs; hover any mark for
 its numbers, or open "Show the numbers" under a chart for the table.</p>
 
 ## The robustness matrix
@@ -169,3 +169,175 @@ Scored on the same nodes and pairs as PC on the pooled rows:
 
 With one or two changed mechanisms among 6–10, no paired difference is significant
 after Holm; CD-NOD's gain is the regime's own edges, which it finds.
+
+## Data with exact relations
+
+Sometimes a variable is an exact function of others, with no noise of its own, like a
+total that is always the sum of its parts. That breaks an assumption most learners rely
+on (faithfulness). DGES ([#1261](https://github.com/cram2/cognitive_robot_abstract_machine/pull/1261))
+is built for this case; the benchmark adds none, one or two such nodes to random graphs:
+
+<div class="chart" data-chart="dots">
+<script type="application/json">
+{
+ "series": [
+  "DGES",
+  "GES (BIC)",
+  "PC (Fisher z)"
+ ],
+ "x_title": "edges found (adjacency F1, higher is better)",
+ "label_title": "Data",
+ "digits": 2,
+ "tooltip_format": ".2f",
+ "zero": false,
+ "offset": true,
+ "step": 30,
+ "note": "Without tiers; 6–15 nodes and 1,000–4,000 rows, 60 datasets per point (#1261). PC (Fisher z) only where it finished.",
+ "rows": [
+  {
+   "label": "linear Gaussian, no exact node",
+   "series": "DGES",
+   "value": 0.884
+  },
+  {
+   "label": "linear Gaussian, no exact node",
+   "series": "GES (BIC)",
+   "value": 0.888
+  },
+  {
+   "label": "linear Gaussian, no exact node",
+   "series": "PC (Fisher z)",
+   "value": 0.828
+  },
+  {
+   "label": "linear Gaussian, 1 exact node",
+   "series": "DGES",
+   "value": 0.819
+  },
+  {
+   "label": "linear Gaussian, 1 exact node",
+   "series": "GES (BIC)",
+   "value": 0.835
+  },
+  {
+   "label": "linear Gaussian, 1 exact node",
+   "series": "PC (Fisher z)",
+   "value": 0.781
+  },
+  {
+   "label": "linear Gaussian, 2 exact nodes",
+   "series": "DGES",
+   "value": 0.736
+  },
+  {
+   "label": "linear Gaussian, 2 exact nodes",
+   "series": "GES (BIC)",
+   "value": 0.738
+  },
+  {
+   "label": "linear Gaussian, 2 exact nodes",
+   "series": "PC (Fisher z)",
+   "value": 0.737
+  },
+  {
+   "label": "linear non-Gaussian, no exact node",
+   "series": "DGES",
+   "value": 0.905
+  },
+  {
+   "label": "linear non-Gaussian, no exact node",
+   "series": "GES (BIC)",
+   "value": 0.918
+  },
+  {
+   "label": "linear non-Gaussian, no exact node",
+   "series": "PC (Fisher z)",
+   "value": 0.841
+  },
+  {
+   "label": "linear non-Gaussian, 1 exact node",
+   "series": "DGES",
+   "value": 0.81
+  },
+  {
+   "label": "linear non-Gaussian, 1 exact node",
+   "series": "GES (BIC)",
+   "value": 0.814
+  },
+  {
+   "label": "linear non-Gaussian, 1 exact node",
+   "series": "PC (Fisher z)",
+   "value": 0.719
+  },
+  {
+   "label": "linear non-Gaussian, 2 exact nodes",
+   "series": "DGES",
+   "value": 0.735
+  },
+  {
+   "label": "linear non-Gaussian, 2 exact nodes",
+   "series": "GES (BIC)",
+   "value": 0.746
+  },
+  {
+   "label": "linear non-Gaussian, 2 exact nodes",
+   "series": "PC (Fisher z)",
+   "value": 0.735
+  },
+  {
+   "label": "nonlinear additive, no exact node",
+   "series": "DGES",
+   "value": 0.706
+  },
+  {
+   "label": "nonlinear additive, no exact node",
+   "series": "GES (BIC)",
+   "value": 0.705
+  },
+  {
+   "label": "nonlinear additive, no exact node",
+   "series": "PC (Fisher z)",
+   "value": 0.707
+  },
+  {
+   "label": "nonlinear additive, 1 exact node",
+   "series": "DGES",
+   "value": 0.698
+  },
+  {
+   "label": "nonlinear additive, 1 exact node",
+   "series": "GES (BIC)",
+   "value": 0.698
+  },
+  {
+   "label": "nonlinear additive, 1 exact node",
+   "series": "PC (Fisher z)",
+   "value": 0.685
+  },
+  {
+   "label": "nonlinear additive, 2 exact nodes",
+   "series": "DGES",
+   "value": 0.677
+  },
+  {
+   "label": "nonlinear additive, 2 exact nodes",
+   "series": "GES (BIC)",
+   "value": 0.68
+  },
+  {
+   "label": "nonlinear additive, 2 exact nodes",
+   "series": "PC (Fisher z)",
+   "value": 0.687
+  }
+ ]
+}
+</script>
+</div>
+
+- **DGES does no better than plain GES.** On the same datasets no difference in SHD,
+  adjacency F1, arrowhead F1 or the identified shares is significant (Holm p ≥ 0.25).
+- **Exact nodes cost both searches false edges:** on linear Gaussian data their adjacency
+  precision falls from 0.85 to 0.70 with two exact nodes.
+- **PC with Fisher's z breaks on linear data with exact nodes:** the correlation matrix is
+  singular. Without tiers it fails 18 and 39 of 60 linear Gaussian runs with one and two
+  exact nodes. On nonlinear data it finishes every run.

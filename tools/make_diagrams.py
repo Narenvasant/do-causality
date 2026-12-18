@@ -164,10 +164,11 @@ def learner_family() -> str:
             ("CD-NOD", "G², several regimes", "CPDAG + regime", False),
         ]),
         ("Search a score", "score- and order-based", 350, [
-            ("GES", "BDeu · BIC", "CPDAG", False),
+            ("GES", "BDeu · BIC · generalized score", "CPDAG", False),
             ("GRaSP", "orders of the variables", "CPDAG", False),
             ("BOSS", "best order + backward phase", "CPDAG", False),
             ("Exact search", "best BIC by A* / DP", "CPDAG", False),
+            ("DGES", "BIC, exact relations allowed", "CPDAG", False),
         ]),
         ("Fit the functions", "residual independence", 680, [
             ("DirectLiNGAM", "linear, non-Gaussian", "DAG", False),
@@ -191,12 +192,12 @@ def learner_family() -> str:
             body.append(f'<text x="{x + 290 - badge_width / 2:.0f}" y="{y + 24}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#ffffff">{returns}</text>')
             if hidden:
                 body.append(text(x + 290, y + 48, "allows hidden causes", 10.5, "end", css="accent-text"))
-    body.append(box(20, 486, 960, 56, "box-accent", 14))
-    body.append(text(500, 512, "Every graph goes through the same identification step and the same causal circuit", 14.5, "middle", weight="700"))
-    body.append(text(500, 531, "valid adjustment set · a range of candidates · or a refusal with its reason", 12, "middle", css="muted"))
+    body.append(box(20, 560, 960, 56, "box-accent", 14))
+    body.append(text(500, 586, "Every graph goes through the same identification step and the same causal circuit", 14.5, "middle", weight="700"))
+    body.append(text(500, 605, "valid adjustment set · a range of candidates · or a refusal with its reason", 12, "middle", css="muted"))
     for x in (170, 500, 830):
-        body.append(f'<path class="edge" d="M{x} 474 V 482" marker-end="url(#{prefix}-arrow)"/>')
-    return svg(1000, 552, "The family of causal learners: what each one needs and what graph it returns", body)
+        body.append(f'<path class="edge" d="M{x} 548 V 556" marker-end="url(#{prefix}-arrow)"/>')
+    return svg(1000, 626, "The family of causal learners: what each one needs and what graph it returns", body)
 
 
 # %% the Panda tower demo's causal graph

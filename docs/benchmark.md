@@ -48,6 +48,13 @@ same ones, and scores the graph, the adjustment sets and the final numbers.</p>
     For CD-NOD, datasets recorded under several regimes, where one or two mechanisms
     change between them.
 
+-   __Exact relations__
+
+    ---
+
+    For DGES, random graphs where none, one or two variables are exact functions of their
+    parents, with no noise of their own.
+
 </div>
 
 Continuous columns are scaled to unit variance, and how much the variable order leaks
@@ -76,8 +83,9 @@ so a learner cannot win by reading the order off the scale.
   (Demšar, 2006), Holm-corrected over all tests of a table.
 - **Nothing dropped.** Each run is its own process with a time and memory limit. A run
   that refuses (say, its graph breaks the tiers) is counted as refused, a run that hits
-  the limit as timed out. Of 34,270 runs, 30,420 finished, 3,378 were refused, 472 timed
-  out and **none failed**.
+  the limit as timed out, and a crash as failed. Of 37,510 runs, 32,754 finished, 4,070
+  were refused, 472 timed out and 214 failed, all of them PC with Fisher's z on
+  [data with exact relations](results.md#data-with-exact-relations).
 - **Assumptions recorded.** Every row records whether the learner's assumptions hold for
   its dataset, so results can be read where they should hold and where they should not.
 - **Reproducible.** Runs are stored in an SQLite database through CRAM's ORM, grids are

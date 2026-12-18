@@ -75,6 +75,12 @@ SOURCES = [
 
 REGIMES = Learner("CHANGING_DISTRIBUTION_G_SQUARED", "CD-NOD", "regimes", 1201, "sldb_cdnod_v2", "levels", False)
 
+DETERMINISTIC = [
+    Learner("DETERMINISM_AWARE_GREEDY_EQUIVALENCE_SEARCH", "DGES", "score", 1261, "sldb_ext_deterministic", "numbers", False),
+    Learner("GREEDY_EQUIVALENCE_SEARCH_INFORMATION_CRITERION", "GES (BIC)", "score", 1261, "sldb_ext_deterministic", "numbers", False),
+    Learner("PETER_CLARK_FISHER_Z", "PC (Fisher z)", "constraint", 1261, "sldb_ext_deterministic", "numbers", False),
+]
+
 MECHANISMS = {
     "NOISY_OR": "noisy-or",
     "CATEGORICAL": "categorical",
@@ -85,7 +91,7 @@ MECHANISMS = {
 
 QUERY = """
 select r.learner, r.knowledge, r.mechanism, r.network, r.node_count, r.hidden_count,
- r.sample_count, r.status, r.refusal, r.learning_seconds, r.assumptions_hold,
+ {deterministic} as deterministic_count, r.sample_count, r.status, r.refusal, r.learning_seconds, r.assumptions_hold,
  g.adjacency_precision, g.adjacency_recall, g.arrowhead_precision, g.arrowhead_recall,
  g.structural_hamming_distance,
  i.pair_count, i.identified_valid, i.identified_invalid, i.partial_covers_valid,
@@ -111,8 +117,10 @@ def f1(precision, recall):
 def runs_of(learner: Learner) -> list[dict]:
     connection = sqlite3.connect(f"file:{located(learner.database) / 'results.sqlite'}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
+    columns = {row["name"] for row in connection.execute("pragma table_info(StructureRunDAO)")}
+    deterministic = "r.deterministic_count" if "deterministic_count" in columns else "0"
     runs = []
-    for row in connection.execute(QUERY):
+    for row in connection.execute(QUERY.format(deterministic=deterministic)):
         if short(row["learner"]) != learner.key:
             continue
         identified = bool(row["pair_count"])
@@ -124,6 +132,7 @@ def runs_of(learner: Learner) -> list[dict]:
                 "network": None if row["network"] is None else short(row["network"]).lower(),
                 "nodes": row["node_count"],
                 "hidden": row["hidden_count"],
+                "deterministic": row["deterministic_count"],
                 "rows": row["sample_count"],
                 "status": short(row["status"]),
                 "seconds": row["learning_seconds"],
@@ -203,6 +212,7 @@ def main() -> None:
     random = [run for run in runs if run["network"] is None]
     networks = [run for run in runs if run["network"] is not None]
     regimes = runs_of(REGIMES)
+    deterministic = [run for learner in DETERMINISTIC for run in runs_of(learner)]
 
     learners = [
         {
@@ -212,14 +222,15 @@ def main() -> None:
             "columns": learner.columns,
             "hidden_causes": learner.hidden_causes,
         }
-        for learner in SOURCES + [REGIMES]
+        for learner in SOURCES + [REGIMES, DETERMINISTIC[0]]
     ]
+    counted = runs + regimes + deterministic
     totals = {
-        "runs": len(runs) + len(regimes),
-        "finished": sum(run["status"] == "FINISHED" for run in runs + regimes),
-        "refused": sum(run["status"] == "REFUSED" for run in runs + regimes),
-        "timed_out": sum(run["status"] == "TIMED_OUT" for run in runs + regimes),
-        "failed": sum(run["status"] == "FAILED" for run in runs + regimes),
+        "runs": len(counted),
+        "finished": sum(run["status"] == "FINISHED" for run in counted),
+        "refused": sum(run["status"] == "REFUSED" for run in counted),
+        "timed_out": sum(run["status"] == "TIMED_OUT" for run in counted),
+        "failed": sum(run["status"] == "FAILED" for run in counted),
         "learners": len(learners),
         "datasets_random": len({(r["mechanism"], r["nodes"], r["hidden"], r["rows"]) for r in random}),
     }
@@ -242,6 +253,9 @@ def main() -> None:
     }
     regime_baseline = Learner("PETER_CLARK_G_SQUARED", "PC (G², pooled)", "constraint", 1201, REGIMES.database, "levels", False)
     data["regimes"] = grouped(regimes + runs_of(regime_baseline), "learner", "mechanism", "tiers")
+    data["deterministic"] = grouped(
+        [run for run in deterministic if not run["tiers"]], "learner", "mechanism", "deterministic"
+    )
     (OUTPUT / "benchmark.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     print(json.dumps(totals, indent=1))
 

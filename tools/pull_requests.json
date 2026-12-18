@@ -261,13 +261,12 @@
       "number": 1251,
       "phase": "benchmark",
       "text": "The generalized score for nonlinear data, with its own greedy equivalence search."
-    }
-  ],
-  "in_review": [
+    },
     {
       "number": 1261,
       "phase": "benchmark",
       "text": "DGES and a benchmark on data where some variables are exact functions of others."
     }
-  ]
+  ],
+  "in_review": []
 }

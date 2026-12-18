@@ -379,8 +379,8 @@
   "additions": 768,
   "changedFiles": 18,
   "deletions": 59,
-  "mergedAt": null,
-  "state": "OPEN",
+  "mergedAt": "2026-12-18T07:57:10Z",
+  "state": "MERGED",
   "title": "Benchmark learners on data with deterministic relations, and add DGES"
  }
 }

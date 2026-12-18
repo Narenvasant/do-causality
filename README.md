@@ -9,8 +9,8 @@ learned from data and checked against the truth.
 
 This site collects my work on causal reasoning in
 [CRAM](https://github.com/cram2/cognitive_robot_abstract_machine), the cognitive robot abstract
-machine: 47 merged pull requests, from exact `do()` queries on probabilistic circuits, to causal
-graphs learned from data, to a benchmark of 34,270 runs with known truth, to robots that explain
+machine: 48 merged pull requests, from exact `do()` queries on probabilistic circuits, to causal
+graphs learned from data, to a benchmark of 37,510 runs with known truth, to robots that explain
 why their plans failed. Every number on the site links to the pull request that measured it.
 
 ## What is in it

@@ -65,7 +65,7 @@ this* when the data leave the effect open.
 
 Every learner rests on assumptions: discrete or linear data, Gaussian or not, no hidden
 common cause. The question a user has is: **which one should I trust on my data?** The
-[benchmark](benchmark.md) answers it on 34,270 runs where the true graph and the true
+[benchmark](benchmark.md) answers it on 37,510 runs where the true graph and the true
 effects are known, with every learner on the same datasets.
 
 <figure markdown>

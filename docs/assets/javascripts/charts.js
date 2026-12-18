@@ -659,6 +659,8 @@
     const labels = [...new Set(settings.rows.map((row) => row.label))];
     const range = settings.highlight ? [theme.series[0], theme.neutral] : theme.series.slice(0, series.length);
     const shapes = ["circle", "diamond", "square", "triangle-up"].slice(0, series.length);
+    const step = settings.step || 26;
+    const middle = settings.offset ? { yOffset: { value: step / 2 } } : {};
     const x = {
       field: "value",
       type: "quantitative",
@@ -670,22 +672,30 @@
       spec: {
         $schema: "https://vega.github.io/schema/vega-lite/v5.json",
         width: "container",
-        height: { step: settings.step || 26 },
+        height: { step },
         data: { values: settings.rows },
         encoding: {
-          y: { field: "label", type: "nominal", sort: labels, title: null, axis: { domain: false, ticks: false, labelColor: theme.ink1, grid: true, labelLimit: 220 } },
+          y: {
+            field: "label", type: "nominal", sort: labels, title: null,
+            ...(settings.offset ? { scale: { type: "band", paddingInner: 0, paddingOuter: 0 } } : {}),
+            axis: { domain: false, ticks: false, labelColor: theme.ink1, grid: true, labelLimit: 220, ...(settings.offset ? { bandPosition: 0.5 } : {}) },
+          },
         },
         layer: [
           {
             mark: { type: "rule", strokeWidth: 1.5, color: theme.grid },
-            encoding: { x: { aggregate: "min", field: "value", type: "quantitative", scale: x.scale }, x2: { aggregate: "max", field: "value" } },
+            encoding: { x: { aggregate: "min", field: "value", type: "quantitative", scale: x.scale }, x2: { aggregate: "max", field: "value" }, ...middle },
           },
           {
+            transform: [{ calculate: `indexof(${JSON.stringify(series)}, datum.series)`, as: "dodge" }],
             mark: { type: "point", filled: true, size: 95, stroke: theme.surface, strokeWidth: 1.5, opacity: 1 },
             encoding: {
               x,
               color: { field: "series", type: "nominal", title: null, sort: series, scale: { domain: series, range } },
               shape: { field: "series", type: "nominal", title: null, sort: series, scale: { domain: series, range: shapes } },
+              ...(settings.offset
+                ? { yOffset: { field: "dodge", type: "quantitative", scale: { domain: [0, series.length - 1], range: [step / 2 - 7, step / 2 + 7] } } }
+                : {}),
               tooltip: [
                 { field: "label", title: settings.label_title || "Setting" },
                 { field: "series", title: "Answer" },
